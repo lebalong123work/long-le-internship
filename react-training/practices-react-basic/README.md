@@ -1,157 +1,234 @@
-# Store
+# mangcoding Store
 
-A responsive e-commerce **frontend** for a clothing store, built as a production-like React app.
-The backend is mocked with **json-server**, behind a service layer, so it can be replaced by a real API later without changing the UI.
+A responsive e-commerce **frontend** for a clothing store, built with React 18, TypeScript and Vite.
+
+The backend is a **mock REST API** (json-server). All server calls go through one service layer, so the mock can be replaced by a real API without changing the UI.
+
+---
+
+## Table of Contents
+
+- [Live Demo](#live-demo)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Scripts](#scripts)
+- [Project Structure](#project-structure)
+- [Architecture](#architecture)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Known Limitations](#known-limitations)
 
 ---
 
 ## Live Demo
 
-| | Link |
+| | URL |
 |---|---|
 | App (Vercel) | https://mangcoding-store-seven.vercel.app |
 | Mock API (Render) | https://long-le-internship.onrender.com/products |
 
-**Demo account** (mock data, not a real account):
+**Demo account** (mock data only — do not use a real password):
 
 | Email | Password |
 |---|---|
 | `user@store.com` | `user123` |
 
-Log in from the user icon in the header, or open https://mangcoding-store-seven.vercel.app/?auth=login
+Open the login modal from the user icon in the header, or go to https://mangcoding-store-seven.vercel.app/?auth=login
 
-### What you can try now
-
-| Where | What to check |
-|---|---|
-| Home `/` | Hero banner (desktop and mobile — resize the window) |
-| Home — "Our Best Seller" | Category tabs T-Shirt · Jacket · Shirt · Jeans (click, or arrow keys + Enter): each tab shows 8 best-selling products of that category. Grid: 4 columns on desktop, 3 on tablets, 2 on phones. "See More" opens the shop page filtered by the chosen category |
-| Product card heart | Logged in: saves / removes the product from your wishlist. Guest: opens Log In, and the product is saved after you log in |
-| Product page — click a product card | Photo gallery (click a thumbnail; the 4th photo is in the sideways scroll strip), name, price "$40 USD", stock, choose color / size / quantity (quantity stays within stock). `/shop/unknown` shows "Product not found" with "Back to Home" |
-| Product page — Add To Cart | Without a color: "Please select a color" (red frame around the colors). "Added to cart" and the cart icon count goes up — also without logging in (guests get their own cart in this browser). The heart saves the product (same state as on the product card); the bag button is decoration only |
-| Product page — "Same Product" | Up to 8 other products of the same category, and "See More" (opens the shop page filtered by the same category) |
-| Cart `/cart` (no login needed) | Add a product on its page, then open the cart: each row shows the photo, name, color and size, price and stock. "+" / "−" change the quantity (never above the stock) and the total updates at once; the trash icon removes the row ("Removed from cart"). The summary shows the number of products and the total; "Checkout" opens the checkout page. An empty cart shows "Your cart is empty" with "Shop Now". The stock shown is for display only — it is not reserved for you |
-| Checkout `/checkout` (no login needed, cart not empty) | Shipping address (Province / City → Ward / Commune), payment method (Cash on delivery, bank transfer, or card — demo only, no real payment and no card details asked), order summary. Empty fields show messages. "Place Order" checks the cart again, saves the order and empties the cart. Guests start with empty fields; logged-in customers get their name and email filled in |
-| Order Success | After "Place Order": green check, "Order Placed Successfully!", order number, products, address, payment method and totals. "Continue Shopping" opens the shop page. A guest also sees the email used for the order and "Save your order number to look up your order later." (no email is sent). "View Order" opens the order history when logged in, or the order lookup page with the order number already filled in for a guest. An unknown order number, e.g. `/order-success/abc`, shows "Order not found" |
-| Track an order `/order-lookup` (no login needed) | Type the email used for the order and the order number ("#ORD-…" or just the code) → that one order with its status badge, status steps, products, address, payment method and totals. A wrong email or number shows "Order not found". Changing a field hides the old result. Open it from the user menu ("Track Order"), the footer ("Track an Order") or "View Order" after a guest order. Demo only: the mock API keeps nothing private, so this is not real privacy protection |
-| Header | Logo, nav (Home · Shop · About Us · Contact), search bar with suggestions while typing (on phones: search button → full-screen search), mobile menu (☰) |
-| Log In / Sign Up | Modal with two tabs, form validation (empty fields, wrong email, wrong password), toast after login |
-| Logged in | User menu: Profile · Order History · Wishlist · Logout |
-| Account pages `/account/profile`, `/account/orders`, `/account/wishlist` (log in first) | Account pages share the account menu: Profile · Order History · Wishlist. Links sit on top on phones and tablets and become a side menu on wide screens; the current page is highlighted |
-| Profile `/account/profile` (log in first) | Your details filled in: full name, email (cannot be changed), phone, default address, date of birth. "Change photo" shows the new picture before you save (JPG, PNG or WebP, up to 1 MB). Save Changes → "Profile updated successfully" and the new name is used in the account menu |
-| Change Password (on `/account/profile`, log in first) | Below your profile: current password, new password (at least 6 characters), confirm. A wrong current password, or a new password that is the same as the current one, shows a message under that field. Success → "Password changed successfully" and the form clears. On the demo, please change it back to the demo password afterwards |
-| Order History `/account/orders` (log in first) | Your orders, newest first, 10 per page ("Previous page" / "Next page"; the page number stays in the address, so refresh keeps it). Each card shows the order number, date (dd/mm/yyyy), total, number of items and a colored status badge. "View Detail" opens the order in place: status steps (Ordered → Processing → Shipped → Delivered; hidden for a cancelled order), products, address, payment method and totals. No orders → "You have no orders yet" + Shop Now |
-| Wishlist `/account/wishlist` (log in first) | Your saved products as cards, newest first. "Add to Cart" opens the product page to pick color and size; "Remove" takes the product off the list. Empty list → "No saved items" + Start Shopping |
-| Search results `/search?q=shirt` | Press Enter in the search bar (or pick a category suggestion): "Results for "shirt"" with the number of items and the matching product cards, 8 per page ("Previous page" / "Next page"; the page number stays in the address). No match → "No results for '…'" with a tip to try another word. An empty search goes back to Home. The demo data has T-shirts only, so most words show the no-results message |
-| Guest | Add to cart, open the cart, check out and see the order without an account. User icon → "Track Order" or "Log In"; heart → the login modal opens. Logging in shows the account's own cart; the guest cart stays as it was and comes back after logout. Guest orders are not added to an account's order history |
-| Footer | Links, "Track an Order" and "Log In" (hidden when logged in) |
-| Shop — `/shop` | All products, 12 per page with "Previous page" / "Next page". Filter links All · T-Shirt · Jacket · Shirt · Jeans; the choice and the page are in the address (`/shop?category=jacket&page=2`), so a link or a reload opens the same list. An unknown category shows all products |
-| `/about`, `/contact` | "This page is under development" |
-| Any unknown URL, e.g. `/abc` | 404 page |
-
-All planned pages are built (About Us and Contact show "This page is under development" on purpose). The demo updates automatically after each merge into `practices-react-basic`.
-
-### Demo limits
-
-- The mock API runs on Render's free plan: after ~15 minutes without visits it sleeps, so the **first load can take 30–60 seconds**.
-- Data **resets to the seed** whenever the API restarts — new accounts and changes are not kept.
-- Login is a **UI simulation** on an open mock API. Do not use a real password.
+> The mock API runs on Render's free plan. After ~15 minutes without traffic it goes to sleep, so the **first request can take 30–60 seconds**.
 
 ---
 
-## Features (MVP)
+## Features
 
-| Area | What users can do |
-|------|-------------------|
-| Home | Hero banner, "Best Seller" products with category tabs (T-Shirt · Jacket · Shirt · Jeans) |
-| Product Detail | Image gallery, choose color / size / quantity, add to cart, add to wishlist, similar products |
-| Search | Suggestions while typing + a full results page (`/search?q=`) |
-| Auth | Log In / Sign Up in a **modal** (no separate pages). Opened with `?auth=login` in the URL |
-| Cart | No login needed. Change quantity, remove items, live total. Saved on the server — per account, or per browser for a guest; logging in moves the guest cart into the account |
-| Wishlist | Login required. Saved per user on the server — the same on every device |
-| Checkout | Shipping address + payment method (mock) → order success page |
-| Account | Order history, profile, change password |
-| Other | Shop page with category filter and pages; About Us and Contact show "This page is under development"; 404 page for unknown URLs |
+### Shopping
 
-Cross-cutting:
-- **Responsive** for desktop and mobile (desktop from Figma, mobile layout designed by us).
-- **Loading / error / empty states** on every page that loads data (skeleton, "Try again", helpful empty message).
-- **Toast notifications** for action results (added to cart, logged in, errors…).
+| Feature | Description |
+|---|---|
+| Home | Hero banner carousel and a "Best Seller" section with category tabs (T-Shirt · Jacket · Shirt · Jeans) |
+| Shop `/shop` | 40 products, category filter and pagination (12 per page). Filter and page are kept in the URL |
+| Product detail `/shop/:id` | Image gallery, color / size / quantity pickers (quantity limited by stock), add to cart, wishlist, related products |
+| Search | Suggestions while typing; results page `/search?q=` with pagination (full-screen search on mobile) |
+| Cart `/cart` | Change quantity, remove items, live order summary. Works for guests and customers |
+| Checkout `/checkout` | Shipping address (Province / City → Ward / Commune), payment method (mock — no card data is collected), order summary |
+| Order success | Order number, items, address, payment method and totals |
+| Order lookup `/order-lookup` | A guest finds an order by email + order number |
 
-Users: **Guest** (browse, search) and **Customer** (everything above). There is no admin or seller panel.
+### Account (customer)
+
+| Feature | Description |
+|---|---|
+| Log In / Sign Up | One **modal** with two tabs, opened through the URL (`?auth=login` / `?auth=register`) — there are no separate login pages |
+| Profile | Edit name, phone, address, date of birth and avatar (preview before saving) |
+| Change password | Current password check and confirmation |
+| Order history | Paginated order list, status badge, order details with status steps |
+| Wishlist | Saved products, saved on the server per user |
+
+### Guest vs. customer
+
+- A **guest** can browse, search, use the cart, check out and look up an order.
+- Wishlist and account pages require login. When a guest clicks the wishlist heart, the login modal opens and the action runs after login.
+- Guest and customer carts are separate: logging in shows the account's cart; the guest cart returns after logout.
+
+### Across the app
+
+- Responsive layout from 320 px to 1440 px (desktop from Figma, mobile layout designed for this project).
+- Loading (skeleton), error ("Try again") and empty states on every page that loads data.
+- Toast notifications for action results.
+- Accessibility: keyboard navigation, skip link, focus return after dialogs.
+- 404 page for unknown URLs and an app error page for unexpected crashes.
+- Route-level code splitting (each page is loaded on demand).
 
 ---
 
 ## Tech Stack
 
 | Layer | Technology |
-|-------|------------|
+|---|---|
 | UI | React 18, TypeScript 5.9 |
 | Build tool | Vite 8 |
-| Styling | Tailwind CSS 3 |
-| Routing | React Router 6 (`createBrowserRouter`) |
+| Styling | Tailwind CSS 3 + class-variance-authority, `clsx` + `tailwind-merge` |
+| Routing | React Router 6 (`createBrowserRouter`, lazy routes) |
 | Server state | TanStack Query 5 |
-| Client state | Zustand 4 (auth session, UI state) |
-| Forms | React Hook Form + Zod |
-| Mock backend | json-server 1.0.0-beta.15 (pinned) + concurrently |
-| Testing | Vitest 4 + React Testing Library + jsdom; coverage with @vitest/coverage-v8; end-to-end tests with Playwright (Chromium, Firefox and WebKit — Safari's engine) |
+| Client state | Zustand 4 (auth session, toasts, pending action) |
+| Forms | React Hook Form + Zod 3 |
+| Mock backend | json-server 1.0.0-beta.15 (pinned) |
+| Testing | Vitest 4 + React Testing Library, `@vitest/coverage-v8`, Playwright (Chromium, Firefox, WebKit) |
 | Code quality | ESLint 10 (flat config) + typescript-eslint, Prettier |
 
 ---
 
 ## Getting Started
 
-### Requirements
+### Prerequisites
 
-- **Node.js** 22.12+ (required by json-server 1.x)
-- **npm** 11.21+ recommended (npm 11.5 crashed with an `edgesOut` error on this project)
+- **Node.js** 22.12 or later (required by json-server 1.x)
+- **npm** 11.21 or later recommended
 
 ### Install and run
 
 ```bash
 npm install
-```
-
-```bash
 npm run dev
 ```
 
-This starts both:
+This starts:
+
 - the app (Vite) at http://localhost:5173
 - the mock API (json-server) at http://localhost:3001
 
-Optional: copy `.env.example` to `.env` to change the API URL or the fake network delay.
+### Environment variables
 
-### Mock API data
+Copy `.env.example` to `.env` to change the defaults:
 
-- Seed data: `server/db.seed.json` (committed)
-- Working copy: `server/db.json` (created automatically, git-ignored — json-server writes changes here)
-- Reset to the seed: `npm run db:reset`
-- Test account: `user@store.com` / `user123`
+| Variable | Default | Description |
+|---|---|---|
+| `VITE_API_URL` | `http://localhost:3001` | Base URL of the API |
+| `VITE_API_DELAY_MS` | `300` | Simulated network delay in development (`0` = off; ignored in production builds) |
+
+### Mock data
+
+| File | Purpose |
+|---|---|
+| `server/db.seed.json` | Seed data (committed) |
+| `server/db.json` | Working copy used by json-server (created automatically, git-ignored) |
+
+Reset the working copy to the seed with `npm run db:reset`.
 
 ---
 
 ## Scripts
 
-| Command | What it does |
-|---------|--------------|
-| `npm run dev` | Start the app (:5173) and the mock API (:3001) together |
-| `npm run dev:client` | Start only the app |
-| `npm run dev:server` | Start only the mock API |
-| `npm run start:server` | Start the mock API the same way as on Render (accepts request bodies up to 2 MB, needed for profile photos) |
-| `npm run db:reset` | Reset mock API data to the seed |
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the app and the mock API together |
+| `npm run dev:client` | Start the app only |
+| `npm run dev:server` | Start the mock API only |
+| `npm run start:server` | Start the mock API as on Render (JSON body limit 2 MB, needed for avatars) |
+| `npm run db:reset` | Reset the mock data to the seed |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build |
-| `npm run type-check` | Type-check app code (`tsconfig.app.json`) and config files (`tsconfig.node.json`) |
-| `npm run lint` | Run ESLint on `src/` and `tests/` |
-| `npm run test` | Run all tests once |
+| `npm run type-check` | Type-check the app and config files |
+| `npm run lint` | Run ESLint |
+| `npm run test` | Run unit and component tests |
 | `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Run all tests once and write a coverage report to `coverage/` |
-| `npm run test:e2e` | Run end-to-end tests in Chromium, Firefox and WebKit (Safari's engine). Starts its own app (:5181) and mock API (:3101) on a fresh copy of the seed data, so your local data is not changed. First time: `npx playwright install chromium firefox webkit` |
+| `npm run test:coverage` | Run tests with a coverage report in `coverage/` |
+| `npm run test:e2e` | Run end-to-end tests in Chromium, Firefox and WebKit |
 
-Before finishing any change, run `type-check`, `lint`, `test` and `build`.
+Quality gate before every change: `type-check`, `lint`, `test`, `build`.
 
-> **Tests are not in this repository.** This is a solo project: the unit tests and end-to-end tests live in a local `tests/` folder that is git-ignored. On a fresh clone, `test`, `test:watch`, `test:coverage`, `test:e2e` and `lint` fail until a `tests/` folder is added. `dev`, `build`, `preview` and `type-check` work as usual.
+---
+
+## Project Structure
+
+```
+server/                 json-server: seed data, start script, body-limit setup
+public/                 icons, images, robots.txt, sitemap.xml
+src/
+├── components/
+│   ├── ui/             base UI atoms grouped by kind: button · form · dialog · tabs · feedback · navigation · styles
+│   ├── layout/         RootLayout, AccountLayout, header/ (incl. search), footer/
+│   ├── auth/           login / sign-up modal
+│   ├── product/        ProductCard, ProductGrid, thumbnails, rating
+│   ├── order/          order page, order details, status timeline and badge
+│   ├── feedback/       empty / error states, toaster
+│   └── page/           page banner, pagination, shared page layout classes
+├── pages/              one folder per route (Home, Shop, ProductDetail, Search, Cart, Checkout,
+│                       OrderSuccess, OrderLookup, Account/*, Static/*, NotFound, AppError)
+├── hooks/              custom hooks + TanStack Query hooks, by part (auth · product · cart · wishlist · order · account · query · app)
+├── services/           apiClient + services by part — the ONLY layer that calls the backend
+├── stores/             Zustand stores (auth session, pending action, toasts)
+├── schemas/            Zod form schemas
+├── types/              TypeScript data shapes
+├── constants/          routes, texts, limits, enums — by part
+├── utils/              pure helper functions — by part
+└── router/             route config + ProtectedRoute
+```
+
+**Placement rule:** choose the layer by what the file is (component, hook, service, constant, helper), then the folder of the part it serves (`auth`, `product`, `cart`, `wishlist`, `order`, `account`, `layout`). Code shared by several parts goes to `app/`. Imports use the `@/` alias with full paths (no barrel files).
+
+---
+
+## Architecture
+
+### Data flow
+
+```
+Page / Component  →  Hook (TanStack Query)  →  Service  →  apiClient  →  json-server
+```
+
+### Layer rules
+
+| Layer | May import | Must not import |
+|---|---|---|
+| `components/ui` | `utils`, `constants` | stores, services, pages, other component folders |
+| `components/*` (part folders), `pages` | components, hooks, stores, constants, utils | `services` |
+| `hooks` | `services`, stores, constants, utils | — (the only UI-side layer that uses services) |
+
+### Key decisions
+
+| Decision | Reason |
+|---|---|
+| Service layer between UI and backend | Moving to a real API only changes `services/` and `VITE_API_URL` |
+| Server data in TanStack Query, client state in Zustand | One source of truth for cart, wishlist and orders — no copies to keep in sync |
+| Login modal state in the URL (`?auth=login&redirect=…`) | Shareable links, Back closes the modal, survives a refresh |
+| Pending action after login | A guest's wishlist click is completed after they log in |
+| Design tokens only in `tailwind.config.ts` | Values come from Figma; components use named tokens, no arbitrary values |
+| Shared state and feedback components | Every page shows loading, error and empty states the same way |
+
+---
+
+## Testing
+
+| Type | Tools | Scope |
+|---|---|---|
+| Unit / component | Vitest, React Testing Library, jsdom | services, hooks, stores, utils, schemas, components, pages |
+| End-to-end | Playwright (Chromium, Firefox, WebKit) | user journeys: guest shopping and checkout, order lookup, sign up, log in / out, wishlist, profile, change password, search, order history, cart |
+
+`npm run test:e2e` starts its own app (port 5181) and mock API (port 3101) on a fresh copy of the seed, so local data is not changed. First run: `npx playwright install chromium firefox webkit`.
+
+> **Note:** test files live in a local `tests/` folder that is git-ignored (solo project decision). On a fresh clone, `test`, `test:watch`, `test:coverage`, `test:e2e` and `lint` need that folder; `dev`, `build`, `preview` and `type-check` work without it.
 
 ---
 
@@ -159,81 +236,20 @@ Before finishing any change, run `type-check`, `lint`, `test` and `build`.
 
 | Part | Host | Settings |
 |---|---|---|
-| App | Vercel | Root Directory `react-training/practices-react-basic`, preset Vite, Node 22.x, Production Branch `practices-react-basic`, env `VITE_API_URL=https://long-le-internship.onrender.com` |
-| Mock API (demo only) | Render (Free, Singapore) | Root Directory `react-training/practices-react-basic`, Branch `practices-react-basic`, Build `npm install`, Start `npm run start:server -- --host 0.0.0.0 --port $PORT`, env `NODE_VERSION=22` |
+| App | Vercel | Root Directory `react-training/practices-react-basic`, preset Vite, Node 22.x, env `VITE_API_URL=https://long-le-internship.onrender.com` |
+| Mock API (demo only) | Render (Free) | Build `npm install`, Start `npm run start:server -- --host 0.0.0.0 --port $PORT`, env `NODE_VERSION=22` |
 
-- Both deploy automatically on every push to `practices-react-basic`.
-- `vercel.json`: SPA rewrite (direct links like `/shop` work), long cache for hashed `/assets/*`, basic security headers.
-- `VITE_API_URL` is read at build time — after changing it, redeploy on Vercel.
-- Switching to a real backend: change `VITE_API_URL` and the inside of `services/`; the UI stays the same.
-
----
-
-## Project Structure
-
-```
-server/           mock API data (db.seed.json) + helper script
-src/
-├── components/   ui/ (basic, no business logic) · layout/ (Header, Footer…) · shared/ (ProductCard…) · auth/ (login modal)
-├── pages/        one folder per route — composes components and hooks
-├── services/     API service layer — the ONLY place that talks to the backend
-├── stores/       Zustand stores (auth session, UI state)
-├── hooks/        reusable custom hooks
-├── types/        TypeScript interfaces (source of truth for data shapes)
-├── constants/    routes, query keys, categories, order status
-├── utils/        pure helper functions
-└── router/       route config + route guards
-tests/            local only, git-ignored (not in this repository): unit/ (same paths as src/) · support/ · e2e/
-```
-
-Layer rules:
-- `components/ui` never imports stores or services.
-- Pages and components never call `fetch` directly — they use hooks that call `services/`.
-- Paths use the `@/` alias (`@/services/productService`).
+- Both hosts deploy automatically from the `practices-react-basic` branch.
+- `vercel.json` provides the SPA rewrite (direct links such as `/shop` work), long-term caching for hashed assets and basic security headers.
+- `VITE_API_URL` is read at build time — redeploy on Vercel after changing it.
 
 ---
 
-## Key Design Decisions
+## Known Limitations
 
-| Decision | Why |
-|----------|-----|
-| Service layer between UI and backend | Switch from json-server to a real API by changing only `services/` |
-| TanStack Query for server data, Zustand only for client state | One source of truth for cart / wishlist / orders (the server); no copies to keep in sync |
-| Login modal state in the URL (`?auth=login&redirect=/checkout`) | Links can open it, the Back button closes it, it survives a refresh |
-| Guests get the login modal for cart / wishlist actions, and the action runs after login | Cart and wishlist belong to the account and work across devices |
-| Shared states and toast components | Every page behaves the same; change it in one place |
-
----
-
-## Roadmap
-
-- [x] Requirements and architecture
-- [x] App skeleton: Vite, TypeScript, Tailwind, ESLint, Vitest, routing
-- [x] Update skeleton to the final scope: json-server, login modal, remove old admin/seller stubs
-- [x] Task breakdown
-- [x] Services + hooks: products, auth, cart, wishlist, orders, search, profile
-- [x] Shared UI: design tokens, UI atoms, modal, toast, loading / error / empty states, ProductCard
-- [x] Layout: Header (desktop + mobile), Footer
-- [x] Auth modal (Log In + Sign Up) + route guards
-- [x] "Under development" pages + 404
-- [x] Deploy demo: Vercel (app) + Render (mock API)
-- [x] Home: Hero banner + Best Seller section
-- [x] Product Detail: photo gallery, color / size / quantity, Add to Cart (also for guests), wishlist heart, "Same Product"
-- [x] Cart: review items, change quantity, remove, order summary
-- [x] Checkout form: shipping address (Province / City → Ward / Commune), payment method (mock), order summary — released together with Place Order
-- [x] Place Order → Order Success
-- [x] Guest checkout: buy without an account, guest order page in the same browser
-- [x] Wishlist page: saved products, Remove, Add to Cart → product page
-- [x] Order History: order cards, status badge, details in place, 10 per page
-- [x] Profile: edit details, photo preview
-- [x] Change password
-- [x] Search: suggestions while typing + results page
-- [x] Responsive pass: every screen checked on phone, tablet and desktop widths (320 → 1440), no sideways scrolling
-- [x] Final check: full purchase flow, loading / error / empty states and keyboard use checked in the browser
-
----
-
-## Notes
-
-- Authentication is a **UI simulation** with mock data — it is not a real security mechanism.
-- UI language: English.
+- **Mock authentication.** Login is a UI simulation on an open mock API. Passwords are stored in plain text in the mock data. It is not a security mechanism.
+- **Demo data resets.** The Render API restores the seed on every restart, so new accounts, orders and profile changes are not kept.
+- **Mock payments.** No real payment is processed and no card details are collected.
+- **Client-side totals.** Order totals are calculated in the browser (a real backend would calculate them on the server).
+- **Order lookup** is not real privacy protection, because the mock API is open.
+- Users are **Guest** and **Customer** only — there is no admin or seller panel.

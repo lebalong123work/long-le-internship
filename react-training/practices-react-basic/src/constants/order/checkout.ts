@@ -8,7 +8,7 @@ export interface PaymentOption {
 export const PAYMENT_METHOD_LABELS: Readonly<Record<PaymentMethod, string>> = {
   cod: 'Cash on delivery (COD)',
   'bank-transfer': 'Bank transfer',
-  'credit-card': 'Credit card (mock)',
+  'credit-card': 'Credit card',
 }
 
 const PAYMENT_METHOD_ORDER: readonly PaymentMethod[] = ['cod', 'bank-transfer', 'credit-card']
@@ -18,11 +18,7 @@ export const PAYMENT_OPTIONS: readonly PaymentOption[] = PAYMENT_METHOD_ORDER.ma
   label: PAYMENT_METHOD_LABELS[value],
 }))
 
-export const BANK_TRANSFER_DETAILS = [
-  'Bank: Mock Bank',
-  'Account number: 0000 0000 0000',
-  'Account name: MANGCODING STORE',
-] as const
+export const LOCKED_PAYMENT_METHODS: readonly PaymentMethod[] = ['bank-transfer', 'credit-card']
 
 export const CHECKOUT_TEXT = {
   title: 'Checkout',
@@ -42,8 +38,8 @@ export const CHECKOUT_TEXT = {
   ward: 'Ward / Commune',
   wardPlaceholder: 'Select a ward / commune',
   note: 'Note (optional)',
-  demoPayment: 'Demo only — no real payment',
-  cardNotice: 'Demo only — no real payment. Card details are not collected.',
+  paymentLocked:
+    'This payment method is locked right now. Sorry for the trouble. Please choose another payment method, or contact us on the Contact page for help.',
   subtotal: 'Subtotal',
   shipping: 'Shipping',
   freeShipping: 'Free',

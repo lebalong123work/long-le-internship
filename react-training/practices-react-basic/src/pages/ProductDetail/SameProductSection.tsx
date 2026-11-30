@@ -1,11 +1,11 @@
 import { useId } from 'react'
 import { ProductGrid, ProductGridSkeleton } from '@/components/shared/ProductGrid'
 import { ButtonLink } from '@/components/ui/ButtonLink'
-import { CATEGORIES } from '@/constants/categories'
+import { seeMoreSuffix } from '@/constants/categories'
 import { PRODUCT_DETAIL_TEXT } from '@/constants/productDetail'
-import { ROUTES } from '@/constants/routes'
 import { useRelatedProducts } from '@/hooks/useProducts'
 import { RELATED_LIMIT } from '@/services/productService'
+import { parseCategoryParam, shopHref } from '@/utils/shopSearchParams'
 import type { Product } from '@/types'
 
 interface SameProductSectionProps {
@@ -20,14 +20,10 @@ const SECTION_CLASSES = {
   seeMore: 'w-[180px]',
 }
 
-function seeMoreHref(category: string): string {
-  const known = CATEGORIES.find((item) => item.slug === category)
-  return known ? ROUTES.SHOP_CATEGORY(known.slug) : ROUTES.SHOP
-}
-
 export function SameProductSection({ product }: SameProductSectionProps): JSX.Element | null {
   const titleId = useId()
   const { data, isPending } = useRelatedProducts(product)
+  const category = parseCategoryParam(product.category)
 
   if (data !== undefined && data.length === 0) return null
   if (data === undefined && !isPending) return null
@@ -45,8 +41,9 @@ export function SameProductSection({ product }: SameProductSectionProps): JSX.El
         <>
           <ProductGrid products={data} className={SECTION_CLASSES.grid} />
           <div className={SECTION_CLASSES.seeMoreRow}>
-            <ButtonLink to={seeMoreHref(product.category)} className={SECTION_CLASSES.seeMore}>
+            <ButtonLink to={shopHref(category)} className={SECTION_CLASSES.seeMore}>
               {PRODUCT_DETAIL_TEXT.seeMore}
+              <span className="sr-only">{seeMoreSuffix(category)}</span>
             </ButtonLink>
           </div>
         </>

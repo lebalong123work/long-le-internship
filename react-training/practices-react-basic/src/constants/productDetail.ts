@@ -22,6 +22,8 @@ export const PRODUCT_DETAIL_TEXT = {
   stockCountLabel: (stock: number): string => `${stock} in stock`,
   loading: 'Loading product',
   choosePhoto: 'Choose photo',
+  previousPhoto: 'Previous photo',
+  nextPhoto: 'Next photo',
   showPhoto: (position: number, total: number): string =>
     `Show photo ${photoPosition(position, total)}`,
   photoStatus: (position: number, total: number): string =>
@@ -29,6 +31,7 @@ export const PRODUCT_DETAIL_TEXT = {
   mainPhotoAlt: (productName: string, position: number, total: number): string =>
     `${productName}, photo ${photoPosition(position, total)}`,
   addToCart: 'Add To Cart',
+  buyNow: 'Buy now',
   colorRequired: 'Please select a color',
   sameProduct: 'Same Product',
   seeMore: 'See More',

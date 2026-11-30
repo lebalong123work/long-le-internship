@@ -1,5 +1,7 @@
 import { CATEGORIES } from './categories'
+import { ORDER_LOOKUP_TEXT } from './order'
 import { ROUTES } from './routes'
+import { STORE_CONTACT } from './store'
 
 export interface FooterLinkItem {
   id: string
@@ -26,7 +28,7 @@ export const FOOTER_TEXT = {
     'Explore everyday clothing at Mangcoding Store, from T-shirts and shirts to jackets and jeans. Find pieces that fit your personal style.',
   navLabel: 'Footer',
   socialLabel: 'Social media',
-  email: 'mangcoding@gmail.com',
+  email: STORE_CONTACT.email,
   homeHeading: 'Home',
   shopHeading: 'Shop',
   categoriesHeading: 'Categories',
@@ -47,14 +49,18 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
       { id: 'product', label: 'Product', to: ROUTES.SHOP },
       { id: 'categories', label: 'Categories', to: ROUTES.SHOP },
       { id: 'shop', label: 'Shop', to: ROUTES.SHOP },
-      { id: 'track-order', label: 'Track an Order', to: ROUTES.ORDER_LOOKUP },
+      { id: 'track-order', label: ORDER_LOOKUP_TEXT.linkLabel, to: ROUTES.ORDER_LOOKUP },
     ],
     hasLogInItem: true,
   },
   {
     id: 'shop',
     heading: FOOTER_TEXT.shopHeading,
-    items: CATEGORIES.map(({ slug, name }) => ({ id: slug, label: name, to: ROUTES.SHOP })),
+    items: CATEGORIES.map(({ slug, name }) => ({
+      id: slug,
+      label: name,
+      to: ROUTES.SHOP_CATEGORY(slug),
+    })),
     hasLogInItem: false,
   },
   {
@@ -66,8 +72,23 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
 ]
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { id: 'facebook', label: 'Facebook', href: null, iconSrc: '/icons/social-facebook.svg' },
-  { id: 'twitter', label: 'Twitter', href: null, iconSrc: '/icons/social-twitter.svg' },
-  { id: 'linkedin', label: 'LinkedIn', href: null, iconSrc: '/icons/social-linkedin.svg' },
-  { id: 'instagram', label: 'Instagram', href: null, iconSrc: '/icons/social-instagram.svg' },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    href: 'https://www.facebook.com',
+    iconSrc: '/icons/social-facebook.svg',
+  },
+  { id: 'twitter', label: 'Twitter', href: 'https://x.com', iconSrc: '/icons/social-twitter.svg' },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com',
+    iconSrc: '/icons/social-linkedin.svg',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    href: 'https://www.instagram.com',
+    iconSrc: '/icons/social-instagram.svg',
+  },
 ]

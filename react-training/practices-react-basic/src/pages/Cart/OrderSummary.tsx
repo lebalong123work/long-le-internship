@@ -1,11 +1,11 @@
 import { useId } from 'react'
-import { Button } from '@/components/ui/Button'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { CART_TEXT } from '@/constants/cart'
-import { ROUTES } from '@/constants/routes'
-import { formatCurrency } from '@/utils/formatCurrency'
+import { Button } from '@/components/ui/button/Button'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { CART_TEXT } from '@/constants/cart/cart'
+import { ROUTES } from '@/constants/app/routes'
+import { formatCurrency } from '@/utils/app/formatCurrency'
 import { CART_LAYOUT } from './cartLayout'
-import type { CartSummary } from '@/hooks/useCartLines'
+import type { CartSummary } from '@/hooks/cart/useCartLines'
 
 interface OrderSummaryProps {
   summary: CartSummary

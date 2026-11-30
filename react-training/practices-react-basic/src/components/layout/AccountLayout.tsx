@@ -1,8 +1,8 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { PAGE_CONTAINER } from '@/components/shared/pageLayout'
-import { TAB_LOOK } from '@/components/ui/tabClasses'
-import { ACCOUNT_NAV_ITEMS, HEADER_TEXT } from '@/constants/header'
-import { cn } from '@/utils/cn'
+import { PAGE_CONTAINER } from '@/components/page/pageLayout'
+import { TAB_LOOK } from '@/components/ui/tabs/tabClasses'
+import { ACCOUNT_NAV_ITEMS, HEADER_TEXT } from '@/constants/layout/header'
+import { cn } from '@/utils/app/cn'
 
 const ACCOUNT_LAYOUT = {
   columns: 'flex flex-col gap-10 lg:flex-row lg:items-start',

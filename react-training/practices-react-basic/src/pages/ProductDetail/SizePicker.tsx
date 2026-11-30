@@ -1,6 +1,6 @@
 import { useId } from 'react'
-import { PRODUCT_DETAIL_TEXT } from '@/constants/productDetail'
-import { cn } from '@/utils/cn'
+import { PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import { cn } from '@/utils/app/cn'
 import {
   PICKER_FIELDSET,
   PICKER_LEGEND,

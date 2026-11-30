@@ -1,11 +1,11 @@
-import { PAGE_HEADING, PAGE_SUBTEXT } from '@/components/shared/pageLayout'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { ROUTES } from '@/constants/routes'
-import { ABOUT_TEXT } from '@/constants/staticPages'
-import { cn } from '@/utils/cn'
+import { PAGE_HEADING, PAGE_SUBTEXT } from '@/components/page/pageLayout'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { ROUTES } from '@/constants/app/routes'
+import { ABOUT_TEXT } from '@/constants/static/staticPages'
+import { cn } from '@/utils/app/cn'
 import { CONTENT_BODY, ContentSection } from '../ContentSection'
 import { STATIC_PAGE_LAYOUT } from '../staticPageLayout'
-import type { ContentSectionText } from '@/constants/staticPages'
+import type { ContentSectionText } from '@/constants/static/staticPages'
 
 function SectionBody({ body }: Pick<ContentSectionText, 'body'>): JSX.Element {
   if (typeof body === 'string') return <p className={CONTENT_BODY}>{body}</p>

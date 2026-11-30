@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui/feedback/Skeleton'
 import { CART_LAYOUT } from './cartLayout'
 
 const SKELETON_ROWS = [0, 1]

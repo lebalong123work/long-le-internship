@@ -1,4 +1,4 @@
-import { PAGE_CONTAINER } from '@/components/shared/pageLayout'
+import { PAGE_CONTAINER } from '@/components/page/pageLayout'
 
 export const STATIC_PAGE_LAYOUT = {
   page: PAGE_CONTAINER,

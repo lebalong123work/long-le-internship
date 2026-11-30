@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { PROVINCE_CITY_NAMES, wardsOf } from '@/constants/provinceCities'
+import { PROVINCE_CITY_NAMES, wardsOf } from '@/constants/order/provinceCities'
 import { emailField, requiredText, VALIDATION_MESSAGES, VN_PHONE_REGEX } from './common'
 
 import type { ShippingAddress } from '@/types/order'

@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui/feedback/Skeleton'
 import { PRODUCT_DETAIL_LAYOUT } from './productDetailLayout'
 
 export function ProductDetailSkeleton(): JSX.Element {

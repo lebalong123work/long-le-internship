@@ -1,5 +1,5 @@
-import { productImageSrc } from '@/utils/productImage'
-import type { CartLine } from '@/hooks/useCartLines'
+import { productImageSrc } from '@/utils/product/productImage'
+import type { CartLine } from '@/hooks/cart/useCartLines'
 import type { OrderItem } from '@/types'
 
 export function buildOrderItems(lines: CartLine[]): OrderItem[] {

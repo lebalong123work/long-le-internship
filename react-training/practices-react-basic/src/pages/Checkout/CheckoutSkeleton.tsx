@@ -1,6 +1,6 @@
-import { SIDEBAR_LAYOUT } from '@/components/shared/pageLayout'
-import { Skeleton } from '@/components/ui/Skeleton'
-import { cn } from '@/utils/cn'
+import { SIDEBAR_LAYOUT } from '@/components/page/pageLayout'
+import { Skeleton } from '@/components/ui/feedback/Skeleton'
+import { cn } from '@/utils/app/cn'
 
 const SKELETON_FIELDS = [0, 1, 2, 3, 4]
 

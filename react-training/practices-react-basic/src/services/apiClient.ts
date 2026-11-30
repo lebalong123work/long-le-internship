@@ -1,4 +1,4 @@
-import { useAuthStore } from '@/stores/authStore'
+import { useAuthStore } from '@/stores/auth/authStore'
 
 export class ApiError extends Error {
   readonly status: number

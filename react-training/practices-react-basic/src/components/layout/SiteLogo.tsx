@@ -3,10 +3,10 @@ import {
   FOCUS_RING,
   FOCUS_RING_ON_DARK,
   LINK_HOVER_OPACITY,
-} from '@/components/ui/interactionClasses'
-import { HEADER_TEXT } from '@/constants/header'
-import { ROUTES } from '@/constants/routes'
-import { cn } from '@/utils/cn'
+} from '@/components/ui/styles/interactionClasses'
+import { HEADER_TEXT } from '@/constants/layout/header'
+import { ROUTES } from '@/constants/app/routes'
+import { cn } from '@/utils/app/cn'
 
 export type LogoTone = 'dark' | 'light'
 

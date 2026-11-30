@@ -1,11 +1,12 @@
 import { useId } from 'react'
-import { PRODUCT_DETAIL_TEXT, SWATCH_COLOR_CLASSES } from '@/constants/productDetail'
-import { cn } from '@/utils/cn'
+import { PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import { cn } from '@/utils/app/cn'
 import {
   PICKER_FIELDSET,
   PICKER_LEGEND,
   PICKER_OPTION_FOCUS,
   PICKER_OPTION_HOVER,
+  SWATCH_COLOR_CLASSES,
 } from './pickerClasses'
 
 interface ColorPickerProps {

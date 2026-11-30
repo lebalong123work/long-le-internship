@@ -1,5 +1,5 @@
-import { SIDEBAR_LAYOUT } from '@/components/shared/pageLayout'
-import { cn } from '@/utils/cn'
+import { SIDEBAR_LAYOUT } from '@/components/page/pageLayout'
+import { cn } from '@/utils/app/cn'
 
 export const CART_LAYOUT = {
   columns: SIDEBAR_LAYOUT.columns,

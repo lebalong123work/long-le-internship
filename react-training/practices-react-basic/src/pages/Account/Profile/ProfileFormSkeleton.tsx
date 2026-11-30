@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui/feedback/Skeleton'
 import { PROFILE_FORM_LAYOUT } from './profileFormClasses'
 
 const FIELD_COUNT = 5

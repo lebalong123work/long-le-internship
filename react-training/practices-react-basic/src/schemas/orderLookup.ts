@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { parseOrderNumber } from '@/utils/orderNumber'
+import { parseOrderNumber } from '@/utils/order/orderNumber'
 import { emailField, requiredText, VALIDATION_MESSAGES } from './common'
 
 export const orderLookupSchema = z.object({

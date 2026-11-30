@@ -1,5 +1,9 @@
-import { DISABLED_CURSOR, FOCUS_RING, HOVER_OPACITY } from '@/components/ui/interactionClasses'
-import { cn } from '@/utils/cn'
+import {
+  DISABLED_CURSOR,
+  FOCUS_RING,
+  HOVER_OPACITY,
+} from '@/components/ui/styles/interactionClasses'
+import { cn } from '@/utils/app/cn'
 
 interface AuthSwitchPromptProps {
   prompt: string

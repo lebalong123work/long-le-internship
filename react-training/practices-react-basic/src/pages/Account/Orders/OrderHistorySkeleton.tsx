@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui/feedback/Skeleton'
 import { ORDER_CARD_CLASSES } from './orderHistoryClasses'
 
 const SKELETON_CARD_COUNT = 3

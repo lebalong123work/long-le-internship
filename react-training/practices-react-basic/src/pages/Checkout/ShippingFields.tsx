@@ -1,8 +1,8 @@
 import { useFormContext } from 'react-hook-form'
-import { Input } from '@/components/ui/Input'
-import { Select } from '@/components/ui/Select'
-import { CHECKOUT_TEXT } from '@/constants/checkout'
-import { PROVINCE_CITY_NAMES, wardsOf } from '@/constants/provinceCities'
+import { Input } from '@/components/ui/form/Input'
+import { Select } from '@/components/ui/form/Select'
+import { CHECKOUT_TEXT } from '@/constants/order/checkout'
+import { PROVINCE_CITY_NAMES, wardsOf } from '@/constants/order/provinceCities'
 import { CHECKOUT_LAYOUT } from './checkoutLayout'
 import type { CheckoutFormValues } from '@/schemas/checkout'
 

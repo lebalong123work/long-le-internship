@@ -1,11 +1,11 @@
 import { useId } from 'react'
-import { ProductGrid, ProductGridSkeleton } from '@/components/shared/ProductGrid'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { seeMoreSuffix } from '@/constants/categories'
-import { PRODUCT_DETAIL_TEXT } from '@/constants/productDetail'
-import { useRelatedProducts } from '@/hooks/useProducts'
-import { RELATED_LIMIT } from '@/services/productService'
-import { parseCategoryParam, shopHref } from '@/utils/shopSearchParams'
+import { ProductGrid, ProductGridSkeleton } from '@/components/product/ProductGrid'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { seeMoreSuffix } from '@/constants/product/categories'
+import { PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import { useRelatedProducts } from '@/hooks/product/useProducts'
+import { RELATED_LIMIT } from '@/constants/product/limits'
+import { parseCategoryParam, shopHref } from '@/utils/product/shopSearchParams'
 import type { Product } from '@/types'
 
 interface SameProductSectionProps {

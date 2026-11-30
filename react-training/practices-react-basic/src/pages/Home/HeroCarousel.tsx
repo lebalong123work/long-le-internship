@@ -1,11 +1,11 @@
 import { useId, useState } from 'react'
-import { CarouselArrowButton } from '@/components/ui/CarouselArrowButton'
-import { FOCUS_RING_ON_PHOTO, HOVER_OPACITY } from '@/components/ui/interactionClasses'
-import { HERO_TEXT } from '@/constants/hero'
-import { useCarouselIndex } from '@/hooks/useCarouselIndex'
-import { cn } from '@/utils/cn'
+import { CarouselArrowButton } from '@/components/ui/button/CarouselArrowButton'
+import { FOCUS_RING_ON_PHOTO, HOVER_OPACITY } from '@/components/ui/styles/interactionClasses'
+import { HERO_TEXT } from '@/constants/product/hero'
+import { useCarouselIndex } from '@/hooks/app/useCarouselIndex'
+import { cn } from '@/utils/app/cn'
 import type { SyntheticEvent } from 'react'
-import type { HeroSlide } from '@/constants/hero'
+import type { HeroSlide } from '@/constants/product/hero'
 
 type PhotoStage = 'responsive' | 'single' | 'failed'
 

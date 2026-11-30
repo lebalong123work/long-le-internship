@@ -1,6 +1,6 @@
-import { CHECKOUT_TEXT } from '@/constants/checkout'
-import { PRODUCT_DETAIL_TEXT } from '@/constants/productDetail'
-import type { CartLine } from '@/hooks/useCartLines'
+import { CHECKOUT_TEXT } from '@/constants/order/checkout'
+import { PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import type { CartLine } from '@/hooks/cart/useCartLines'
 
 export function stockIssue({ item, product }: CartLine): string | null {
   if (product === null) return null

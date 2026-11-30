@@ -1,9 +1,9 @@
 import { useId } from 'react'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { FOCUS_RING_ON_BRAND } from '@/components/ui/interactionClasses'
-import { HERO_SLIDES, HERO_TEXT } from '@/constants/hero'
-import { ROUTES } from '@/constants/routes'
-import { cn } from '@/utils/cn'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { FOCUS_RING_ON_BRAND } from '@/components/ui/styles/interactionClasses'
+import { HERO_SLIDES, HERO_TEXT } from '@/constants/product/hero'
+import { ROUTES } from '@/constants/app/routes'
+import { cn } from '@/utils/app/cn'
 import { HeroCarousel } from './HeroCarousel'
 
 const BANNER_CLASSES = {

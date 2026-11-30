@@ -1,4 +1,4 @@
-import type { OrderStatus } from '@/constants/orderStatus'
+import type { OrderStatus } from '@/constants/order/orderStatus'
 
 export interface CartItem {
   id: string

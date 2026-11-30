@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { TAB_LOOK } from '@/components/ui/tabClasses'
-import { CATEGORY_LIST_LABEL } from '@/constants/categories'
-import { SHOP_FILTERS } from '@/constants/shop'
-import { cn } from '@/utils/cn'
-import { shopHref } from '@/utils/shopSearchParams'
-import type { CategorySlug } from '@/constants/categories'
+import { TAB_LOOK } from '@/components/ui/tabs/tabClasses'
+import { CATEGORY_LIST_LABEL } from '@/constants/product/categories'
+import { SHOP_FILTERS } from '@/constants/product/shop'
+import { cn } from '@/utils/app/cn'
+import { shopHref } from '@/utils/product/shopSearchParams'
+import type { CategorySlug } from '@/constants/product/categories'
 
 interface ShopCategoryFilterProps {
   active: CategorySlug | undefined

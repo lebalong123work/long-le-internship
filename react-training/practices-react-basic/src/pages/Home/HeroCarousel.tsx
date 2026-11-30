@@ -1,11 +1,11 @@
 import { useId, useState } from 'react'
-import { CarouselArrowButton } from '@/components/ui/CarouselArrowButton'
-import { FOCUS_RING_ON_PHOTO, HOVER_OPACITY } from '@/components/ui/interactionClasses'
-import { HERO_TEXT } from '@/constants/hero'
-import { useCarouselIndex } from '@/hooks/useCarouselIndex'
-import { cn } from '@/utils/cn'
+import { CarouselArrowButton } from '@/components/ui/button/CarouselArrowButton'
+import { FOCUS_RING_ON_PHOTO, HOVER_OPACITY } from '@/components/ui/styles/interactionClasses'
+import { HERO_TEXT } from '@/constants/product/hero'
+import { useCarouselIndex } from '@/hooks/app/useCarouselIndex'
+import { cn } from '@/utils/app/cn'
 import type { SyntheticEvent } from 'react'
-import type { HeroSlide } from '@/constants/hero'
+import type { HeroSlide } from '@/constants/product/hero'
 
 type PhotoStage = 'responsive' | 'single' | 'failed'
 
@@ -17,19 +17,19 @@ const PHOTO_WIDTH = 400
 const PHOTO_HEIGHT = 522
 
 const CAROUSEL_CLASSES = {
-  frame: 'relative mx-auto w-full max-w-[400px] drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]',
+  frame: 'relative mx-auto w-full max-w-hero-photo drop-shadow-hero',
   photo:
-    'block aspect-[400/522] w-full rounded-hero bg-[#99A799] object-cover ring-[10px] ring-white',
-  strip: 'absolute bottom-6 left-1/2 z-10 h-20 w-[290px] -translate-x-1/2',
+    'block aspect-hero-photo w-full rounded-hero bg-placeholder-hero object-cover ring-thick ring-white',
+  strip: 'absolute bottom-6 left-1/2 z-raised h-20 w-hero-strip -translate-x-1/2',
   picker:
-    'flex size-full items-center gap-10 rounded-5 bg-black/50 shadow-thumb backdrop-blur-[2.5px]',
+    'flex size-full items-center gap-10 rounded-5 bg-overlay shadow-thumb backdrop-blur-overlay',
   arrowPrevious: '-left-3',
   arrowNext: '-right-3',
   thumb: 'shrink-0',
   thumbActive: 'size-20',
-  thumbIdle: 'size-[60px]',
+  thumbIdle: 'size-hero-thumb',
   thumbImage: 'block size-full object-cover',
-  thumbFallback: 'block size-full bg-[#C4C4C4]',
+  thumbFallback: 'block size-full bg-placeholder',
 }
 
 function initialStage(slide: HeroSlide): PhotoStage {

@@ -1,5 +1,9 @@
-import { DISABLED_CURSOR, FOCUS_RING, HOVER_OPACITY } from '@/components/ui/interactionClasses'
-import { cn } from '@/utils/cn'
+import {
+  DISABLED_CURSOR,
+  FOCUS_RING,
+  HOVER_OPACITY,
+} from '@/components/ui/styles/interactionClasses'
+import { cn } from '@/utils/app/cn'
 
 interface AuthSwitchPromptProps {
   prompt: string
@@ -22,7 +26,7 @@ export function AuthSwitchPrompt({
         disabled={disabled}
         onClick={onSwitch}
         className={cn(
-          'font-bold text-primary disabled:opacity-50',
+          'font-bold text-primary disabled:opacity-disabled',
           FOCUS_RING,
           DISABLED_CURSOR,
           HOVER_OPACITY

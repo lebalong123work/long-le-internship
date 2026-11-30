@@ -1,7 +1,7 @@
-import { Button } from '@/components/ui/Button'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { ROUTES } from '@/constants/routes'
-import { WISHLIST_TEXT } from '@/constants/wishlist'
+import { Button } from '@/components/ui/button/Button'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { ROUTES } from '@/constants/app/routes'
+import { WISHLIST_TEXT } from '@/constants/wishlist/wishlist'
 import type { Product } from '@/types'
 
 interface WishlistCardActionsProps {

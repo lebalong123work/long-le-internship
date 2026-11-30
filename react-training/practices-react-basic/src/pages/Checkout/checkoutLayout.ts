@@ -1,4 +1,4 @@
-import { ORDER_SUMMARY_CLASSES } from '@/components/shared/orderSummaryClasses'
+import { ORDER_SUMMARY_CLASSES } from '@/components/order/orderSummaryClasses'
 
 export const CHECKOUT_LAYOUT = {
   fieldset: 'flex min-w-0 flex-col gap-6',

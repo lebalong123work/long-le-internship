@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
-import { ProductThumbnail } from '@/components/shared/ProductThumbnail'
-import { FOCUS_RING, HOVER_OPACITY } from '@/components/ui/interactionClasses'
-import { QuantityStepper } from '@/components/ui/QuantityStepper'
-import { CART_TEXT } from '@/constants/cart'
-import { PRODUCT_DETAIL_TEXT } from '@/constants/productDetail'
-import { ROUTES } from '@/constants/routes'
-import { clampQuantity } from '@/utils/clampQuantity'
-import { cn } from '@/utils/cn'
-import { formatCurrency } from '@/utils/formatCurrency'
+import { ProductThumbnail } from '@/components/product/ProductThumbnail'
+import { FOCUS_RING, HOVER_OPACITY } from '@/components/ui/styles/interactionClasses'
+import { QuantityStepper } from '@/components/ui/form/QuantityStepper'
+import { CART_TEXT } from '@/constants/cart/cart'
+import { PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import { ROUTES } from '@/constants/app/routes'
+import { clampQuantity } from '@/utils/cart/clampQuantity'
+import { cn } from '@/utils/app/cn'
+import { formatCurrency } from '@/utils/app/formatCurrency'
 import { CART_LAYOUT } from './cartLayout'
-import type { CartLine } from '@/hooks/useCartLines'
+import type { CartLine } from '@/hooks/cart/useCartLines'
 import type { CartItem, Product } from '@/types'
 
 interface CartItemRowProps {
@@ -37,9 +37,9 @@ interface RemoveButtonProps {
 const TRASH_ICON = '/icons/trash.svg'
 
 const ROW_CLASSES = {
-  row: 'grid grid-cols-2 items-center gap-4 bg-light p-4 md:grid-cols-[minmax(0,1fr)_auto_auto_auto] md:items-start md:gap-6 md:p-6 xl:grid-cols-[364px_172px_minmax(0,1fr)_auto] xl:gap-x-0 xl:gap-y-[37px] xl:p-10',
+  row: 'grid grid-cols-2 items-center gap-4 bg-light p-4 md:grid-cols-cart-row-md md:items-start md:gap-6 md:p-6 xl:grid-cols-cart-row-xl xl:gap-x-0 xl:gap-y-2xl xl:p-10',
   identity: 'col-span-2 flex min-w-0 gap-4 md:col-span-1 md:gap-6 xl:gap-10',
-  info: 'min-w-0 xl:pt-[9px]',
+  info: 'min-w-0 xl:pt-4xs',
   name: 'block break-words font-heading text-h4 font-bold text-dark',
   detail: CART_LAYOUT.detailText,
   value: 'font-heading text-h4 font-bold text-dark',
@@ -47,7 +47,7 @@ const ROW_CLASSES = {
   stock: 'md:pt-1.5',
   stepper: 'md:col-span-full md:row-start-2 md:justify-self-end',
   remove:
-    'col-start-2 -mr-2 inline-flex size-10 shrink-0 items-center justify-center justify-self-end md:col-start-4 md:row-start-1 md:-mt-2 xl:mt-[18px]',
+    'col-start-2 -mr-2 inline-flex size-10 shrink-0 items-center justify-center justify-self-end md:col-start-4 md:row-start-1 md:-mt-2 xl:mt-sm',
 }
 
 function LineInfo({ item, product }: LineInfoProps): JSX.Element {
@@ -74,7 +74,7 @@ function ValueBlock({ value, label, className }: ValueBlockProps): JSX.Element {
   return (
     <div className={className}>
       <p className={ROW_CLASSES.value}>{value}</p>
-      <p className={cn(ROW_CLASSES.detail, 'mt-[11px]')}>{label}</p>
+      <p className={cn(ROW_CLASSES.detail, 'mt-3xs')}>{label}</p>
     </div>
   )
 }

@@ -1,7 +1,7 @@
-import { Tabs } from '@/components/ui/Tabs'
-import { AUTH_TEXT } from '@/constants/auth'
-import type { TabItem } from '@/components/ui/Tabs'
-import type { AuthMode } from '@/hooks/useAuthModal'
+import { Tabs } from '@/components/ui/tabs/Tabs'
+import { AUTH_TEXT } from '@/constants/auth/auth'
+import type { TabItem } from '@/components/ui/tabs/Tabs'
+import type { AuthMode } from '@/hooks/auth/useAuthModal'
 import type { ReactNode } from 'react'
 
 const AUTH_TAB_ITEMS: readonly TabItem<AuthMode>[] = [

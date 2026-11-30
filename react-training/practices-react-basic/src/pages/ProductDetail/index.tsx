@@ -1,12 +1,12 @@
 import { useParams } from 'react-router-dom'
-import { EmptyState } from '@/components/shared/EmptyState'
-import { ErrorState } from '@/components/shared/ErrorState'
-import { PRODUCT_DETAIL_TEXT } from '@/constants/productDetail'
-import { ROUTES } from '@/constants/routes'
-import { UI_STATE_MESSAGES } from '@/constants/uiStateMessages'
-import { useFirstLoadRetry } from '@/hooks/useFirstLoadRetry'
-import { useProduct } from '@/hooks/useProducts'
-import { isNotFoundError } from '@/services/apiClient'
+import { EmptyState } from '@/components/feedback/EmptyState'
+import { ErrorState } from '@/components/feedback/ErrorState'
+import { PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import { ROUTES } from '@/constants/app/routes'
+import { UI_STATE_MESSAGES } from '@/constants/app/uiStateMessages'
+import { useFirstLoadRetry } from '@/hooks/query/useFirstLoadRetry'
+import { useProduct } from '@/hooks/product/useProducts'
+import { isNotFound } from '@/hooks/query/queryErrors'
 import { ProductDetailSkeleton } from './ProductDetailSkeleton'
 import { ProductDetailView } from './ProductDetailView'
 import { SameProductSection } from './SameProductSection'
@@ -47,12 +47,12 @@ export default function ProductDetail(): JSX.Element {
         </div>
       )
     }
-    if (!isRetrying && isNotFoundError(error)) return <NotFoundState />
+    if (!isRetrying && isNotFound(error)) return <NotFoundState />
     return <ErrorState onRetry={retry} isRetrying={isRetrying || isFetching} />
   }
 
   return (
-    <div className="container px-4 pb-10 pt-[31px] md:px-6 xl:px-0 xl:pb-16">
+    <div className="container px-4 pb-10 pt-lg md:px-6 xl:px-0 xl:pb-16">
       <p role="status" className="sr-only">
         {showSkeleton ? PRODUCT_DETAIL_TEXT.loading : ''}
       </p>

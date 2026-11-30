@@ -1,4 +1,4 @@
-import { ACCOUNT_SECTION_HEADING } from '@/components/shared/pageLayout'
+import { ACCOUNT_SECTION_HEADING } from '@/components/page/pageLayout'
 import type { ReactNode } from 'react'
 
 export const CONTENT_BODY = 'mt-4 font-body text-body-lg text-medium-dark'

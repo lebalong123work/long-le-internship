@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 import { SiteLogo } from '@/components/layout/SiteLogo'
-import { STATUS_PAGE_LAYOUT, PAGE_CONTAINER } from '@/components/shared/pageLayout'
-import { Button } from '@/components/ui/Button'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { ROUTES } from '@/constants/routes'
-import { UI_STATE_MESSAGES } from '@/constants/uiStateMessages'
-import { cn } from '@/utils/cn'
+import { STATUS_PAGE_LAYOUT, PAGE_CONTAINER } from '@/components/page/pageLayout'
+import { Button } from '@/components/ui/button/Button'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { ROUTES } from '@/constants/app/routes'
+import { UI_STATE_MESSAGES } from '@/constants/app/uiStateMessages'
+import { cn } from '@/utils/app/cn'
 
 function reloadPage(): void {
   window.location.reload()

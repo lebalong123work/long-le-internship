@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
-import { ErrorState } from '@/components/shared/ErrorState'
-import { ORDER_PAGE_LAYOUT } from '@/components/shared/orderPageLayout'
-import { focusWithVisibleRing, isFocusFree } from '@/components/ui/focusWithVisibleRing'
-import { FORM_ERROR_TEXT } from '@/components/ui/formClasses'
-import { ORDER_LOOKUP_TEXT } from '@/constants/order'
-import { UI_STATE_MESSAGES } from '@/constants/uiStateMessages'
-import { useGuestOrderLookup } from '@/hooks/useOrders'
-import { useSubmitLock } from '@/hooks/useSubmitLock'
-import { isNotFoundError } from '@/services/apiClient'
-import { parseOrderNumber } from '@/utils/orderNumber'
+import { ErrorState } from '@/components/feedback/ErrorState'
+import { ORDER_PAGE_LAYOUT } from '@/components/order/orderPageLayout'
+import { focusWithVisibleRing, isFocusFree } from '@/components/ui/styles/focusWithVisibleRing'
+import { FORM_ERROR_TEXT } from '@/components/ui/form/formClasses'
+import { ORDER_LOOKUP_TEXT } from '@/constants/order/order'
+import { UI_STATE_MESSAGES } from '@/constants/app/uiStateMessages'
+import { useGuestOrderLookup } from '@/hooks/order/useOrders'
+import { useSubmitLock } from '@/hooks/app/useSubmitLock'
+import { isNotFound } from '@/hooks/query/queryErrors'
+import { parseOrderNumber } from '@/utils/order/orderNumber'
 import { orderNumberFromState } from './orderLookupState'
 import { OrderLookupForm } from './OrderLookupForm'
 import { OrderLookupResult } from './OrderLookupResult'
@@ -53,10 +53,10 @@ export default function OrderLookup(): JSX.Element {
     if (variables) runLookup(variables)
   }
 
-  const isNotFound = isError && isNotFoundError(error)
+  const orderNotFound = isError && isNotFound(error)
 
   function renderNotFound(): ReactNode {
-    if (!isNotFound) return null
+    if (!orderNotFound) return null
     return (
       <p role="alert" className={FORM_ERROR_TEXT}>
         {UI_STATE_MESSAGES.orderNotFound}
@@ -66,7 +66,7 @@ export default function OrderLookup(): JSX.Element {
 
   function renderOutcome(): ReactNode {
     if (data) return <OrderLookupResult order={data} headingRef={headingRef} />
-    if (!isError || isNotFound) return null
+    if (!isError || orderNotFound) return null
     return <ErrorState onRetry={retry} />
   }
 

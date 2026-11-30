@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
-import { ORDER_LOOKUP_TEXT } from '@/constants/order'
+import { Button } from '@/components/ui/button/Button'
+import { Input } from '@/components/ui/form/Input'
+import { ORDER_LOOKUP_TEXT } from '@/constants/order/order'
 import { orderLookupSchema } from '@/schemas/orderLookup'
 import type { OrderLookupFormValues } from '@/schemas/orderLookup'
 

@@ -1,27 +1,27 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { RatingStars } from '@/components/shared/RatingStars'
-import { Breadcrumb } from '@/components/ui/Breadcrumb'
+import { RatingStars } from '@/components/product/RatingStars'
+import { Breadcrumb } from '@/components/ui/navigation/Breadcrumb'
 import {
   focusWithVisibleRing,
   isFocusFree,
   SCRIPT_FOCUS_RING,
-} from '@/components/ui/focusWithVisibleRing'
-import { FieldError } from '@/components/ui/FieldError'
-import { FOCUS_RING } from '@/components/ui/interactionClasses'
-import { QuantityStepper } from '@/components/ui/QuantityStepper'
-import { RATING_TEXT } from '@/constants/product'
-import { DEFAULT_SIZE, PRODUCT_DETAIL_TEXT } from '@/constants/productDetail'
-import { ROUTES } from '@/constants/routes'
-import { clampQuantity } from '@/utils/clampQuantity'
-import { cn } from '@/utils/cn'
-import { formatCurrency } from '@/utils/formatCurrency'
-import { formatReviewCount } from '@/utils/formatReviewCount'
+} from '@/components/ui/styles/focusWithVisibleRing'
+import { FieldError } from '@/components/ui/form/FieldError'
+import { FOCUS_RING } from '@/components/ui/styles/interactionClasses'
+import { QuantityStepper } from '@/components/ui/form/QuantityStepper'
+import { RATING_TEXT } from '@/constants/product/product'
+import { DEFAULT_SIZE, PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import { ROUTES } from '@/constants/app/routes'
+import { clampQuantity } from '@/utils/cart/clampQuantity'
+import { cn } from '@/utils/app/cn'
+import { formatCurrency } from '@/utils/app/formatCurrency'
+import { formatReviewCount } from '@/utils/product/formatReviewCount'
 import { ColorPicker } from './ColorPicker'
 import { ProductActions } from './ProductActions'
 import { ProductGallery } from './ProductGallery'
 import { PRODUCT_DETAIL_LAYOUT } from './productDetailLayout'
 import { SizePicker } from './SizePicker'
-import type { BreadcrumbItem } from '@/components/ui/Breadcrumb'
+import type { BreadcrumbItem } from '@/components/ui/navigation/Breadcrumb'
 import type { Product } from '@/types'
 
 interface ProductDetailViewProps {
@@ -117,9 +117,9 @@ export function ProductDetailView({
               <span className="sr-only">{RATING_TEXT.reviews(product.reviewCount)}</span>
             </p>
           </div>
-          <div className="mt-6 grid gap-y-6 lg:grid-cols-[1fr_auto]">
+          <div className="mt-6 grid gap-y-6 lg:grid-cols-pdp">
             <Stock stock={product.stock} />
-            <p className="font-heading text-h2 font-bold text-dark lg:col-start-2 lg:row-start-3 lg:mt-[43px] lg:text-right">
+            <p className="font-heading text-h2 font-bold text-dark lg:col-start-2 lg:row-start-3 lg:mt-4xl lg:text-right">
               {formatCurrency(product.price, 'long')}
             </p>
             <div className="lg:col-start-1 lg:row-start-1">
@@ -140,7 +140,7 @@ export function ProductDetailView({
             <div className="lg:col-start-1 lg:row-start-2">
               <SizePicker sizes={product.sizes} value={size} onChange={setChosenSize} />
             </div>
-            <div className="flex flex-col gap-[18px] lg:col-start-1 lg:row-start-3">
+            <div className="flex flex-col gap-sm lg:col-start-1 lg:row-start-3">
               <p className={LABEL_CLASS}>{PRODUCT_DETAIL_TEXT.quantity}</p>
               <QuantityStepper
                 value={quantity}

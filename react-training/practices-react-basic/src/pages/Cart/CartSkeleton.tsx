@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui/feedback/Skeleton'
 import { CART_LAYOUT } from './cartLayout'
 
 const SKELETON_ROWS = [0, 1]
@@ -8,10 +8,10 @@ export function CartSkeleton(): JSX.Element {
     <div className={CART_LAYOUT.columns}>
       <div className={CART_LAYOUT.list}>
         {SKELETON_ROWS.map((row) => (
-          <Skeleton key={row} className="h-[245px]" />
+          <Skeleton key={row} className="h-cart-row" />
         ))}
       </div>
-      <Skeleton className="h-[245px] xl:w-[378px] xl:shrink-0" />
+      <Skeleton className="h-cart-row xl:w-aside xl:shrink-0" />
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { AVATAR_RULES } from '@/constants/profile'
+import { AVATAR_RULES } from '@/constants/account/profile'
 import { VALIDATION_MESSAGES } from '@/schemas/common'
 
 const ALLOWED_TYPES: readonly string[] = AVATAR_RULES.types

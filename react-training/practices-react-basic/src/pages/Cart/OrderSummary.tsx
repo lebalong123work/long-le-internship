@@ -1,11 +1,11 @@
 import { useId } from 'react'
-import { Button } from '@/components/ui/Button'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { CART_TEXT } from '@/constants/cart'
-import { ROUTES } from '@/constants/routes'
-import { formatCurrency } from '@/utils/formatCurrency'
+import { Button } from '@/components/ui/button/Button'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { CART_TEXT } from '@/constants/cart/cart'
+import { ROUTES } from '@/constants/app/routes'
+import { formatCurrency } from '@/utils/app/formatCurrency'
 import { CART_LAYOUT } from './cartLayout'
-import type { CartSummary } from '@/hooks/useCartLines'
+import type { CartSummary } from '@/hooks/cart/useCartLines'
 
 interface OrderSummaryProps {
   summary: CartSummary
@@ -13,12 +13,12 @@ interface OrderSummaryProps {
 }
 
 const SUMMARY_CLASSES = {
-  section: 'bg-light px-6 pb-9 pt-[43px] xl:w-[378px] xl:shrink-0',
+  section: 'bg-light px-6 pb-9 pt-4xl xl:w-aside xl:shrink-0',
   count: CART_LAYOUT.detailText,
   divider: 'mt-6 border-t-2 border-dashed border-light-medium',
-  totalRow: 'mt-[22px] flex justify-between gap-4 font-heading text-lg leading-normal text-dark',
+  totalRow: 'mt-md flex justify-between gap-4 font-heading text-lg leading-normal text-dark',
   action: 'mt-6 flex flex-col md:items-end',
-  checkout: 'w-full md:w-[180px]',
+  checkout: 'w-full md:w-button',
   blocked: CART_LAYOUT.noticeText,
 }
 

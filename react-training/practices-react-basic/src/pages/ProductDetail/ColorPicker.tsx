@@ -1,11 +1,12 @@
 import { useId } from 'react'
-import { PRODUCT_DETAIL_TEXT, SWATCH_COLORS } from '@/constants/productDetail'
-import { cn } from '@/utils/cn'
+import { PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import { cn } from '@/utils/app/cn'
 import {
   PICKER_FIELDSET,
   PICKER_LEGEND,
   PICKER_OPTION_FOCUS,
   PICKER_OPTION_HOVER,
+  SWATCH_COLOR_CLASSES,
 } from './pickerClasses'
 
 interface ColorPickerProps {
@@ -21,18 +22,18 @@ interface SwatchProps {
 }
 
 const SWATCH_SHAPE = 'flex size-4 shrink-0 items-center justify-center rounded-full'
-const RING_SHAPE = 'border-[0.5px] border-medium'
+const RING_SHAPE = 'border-thin border-medium'
 
 function KnownSwatch({ color, isSelected }: SwatchProps): JSX.Element {
-  const hex = SWATCH_COLORS[color]
+  const colorClass = SWATCH_COLOR_CLASSES[color]
   if (isSelected) {
     return (
       <span className={cn(SWATCH_SHAPE, RING_SHAPE, 'bg-white')}>
-        <span className="size-2 rounded-full" style={{ backgroundColor: hex }} />
+        <span className={cn('size-2 rounded-full', colorClass)} />
       </span>
     )
   }
-  return <span className={SWATCH_SHAPE} style={{ backgroundColor: hex }} />
+  return <span className={cn(SWATCH_SHAPE, colorClass)} />
 }
 
 function UnknownSwatch({ color, isSelected }: SwatchProps): JSX.Element {
@@ -52,7 +53,7 @@ function UnknownSwatch({ color, isSelected }: SwatchProps): JSX.Element {
 }
 
 function isKnownColor(color: string): boolean {
-  return Object.prototype.hasOwnProperty.call(SWATCH_COLORS, color)
+  return Object.prototype.hasOwnProperty.call(SWATCH_COLOR_CLASSES, color)
 }
 
 export function ColorPicker({

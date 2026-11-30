@@ -1,15 +1,15 @@
-import { Skeleton } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui/feedback/Skeleton'
 import { PRODUCT_DETAIL_LAYOUT } from './productDetailLayout'
 
 export function ProductDetailSkeleton(): JSX.Element {
   return (
     <div aria-hidden="true">
-      <div className="py-[9px]">
-        <Skeleton className="h-[21px] w-[253px] max-w-full" />
+      <div className="py-4xs">
+        <Skeleton className="h-skeleton-line w-breadcrumb-skeleton max-w-full" />
       </div>
       <div className={PRODUCT_DETAIL_LAYOUT.columns}>
         <div className={PRODUCT_DETAIL_LAYOUT.gallery}>
-          <Skeleton className="aspect-[588/400] w-full" />
+          <Skeleton className="aspect-gallery w-full" />
           <div className="mt-6 grid grid-cols-3 gap-6">
             <Skeleton className="aspect-square" />
             <Skeleton className="aspect-square" />
@@ -17,12 +17,12 @@ export function ProductDetailSkeleton(): JSX.Element {
           </div>
         </div>
         <div className={PRODUCT_DETAIL_LAYOUT.info}>
-          <Skeleton className="h-[52px] w-2/3" />
-          <Skeleton className="mt-6 h-[90px] w-full" />
-          <Skeleton className="mt-4 h-[18px] w-[122px]" />
-          <Skeleton className="mt-6 h-[59px] w-[68px]" />
-          <Skeleton className="mt-6 h-[67px] w-[132px]" />
-          <Skeleton className="mt-6 h-[93px] w-[142px]" />
+          <Skeleton className="h-pdp-title w-2/3" />
+          <Skeleton className="mt-6 h-pdp-desc w-full" />
+          <Skeleton className="mt-4 h-rating-stars w-rating-pdp" />
+          <Skeleton className="mt-6 h-pdp-colors w-pdp-colors" />
+          <Skeleton className="mt-6 h-pdp-sizes w-pdp-sizes" />
+          <Skeleton className="mt-6 h-pdp-quantity w-stepper" />
         </div>
       </div>
     </div>

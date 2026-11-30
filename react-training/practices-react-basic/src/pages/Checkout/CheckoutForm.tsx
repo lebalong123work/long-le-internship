@@ -1,13 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FormProvider, useForm } from 'react-hook-form'
-import { SIDEBAR_LAYOUT } from '@/components/shared/pageLayout'
+import { SIDEBAR_LAYOUT } from '@/components/page/pageLayout'
 import { checkoutSchema } from '@/schemas/checkout'
-import { cn } from '@/utils/cn'
+import { cn } from '@/utils/app/cn'
 import { CheckoutSummary } from './CheckoutSummary'
 import { PaymentFields } from './PaymentFields'
 import { ShippingFields } from './ShippingFields'
 import type { DefaultValues } from 'react-hook-form'
-import type { CartLine, CartSummary } from '@/hooks/useCartLines'
+import type { CartLine, CartSummary } from '@/hooks/cart/useCartLines'
 import type { CheckoutFormValues } from '@/schemas/checkout'
 
 interface CheckoutFormProps {

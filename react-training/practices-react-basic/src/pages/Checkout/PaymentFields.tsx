@@ -1,9 +1,9 @@
 import { useId } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { FieldError } from '@/components/ui/FieldError'
-import { FOCUS_RING } from '@/components/ui/interactionClasses'
-import { BANK_TRANSFER_DETAILS, CHECKOUT_TEXT, PAYMENT_OPTIONS } from '@/constants/checkout'
-import { cn } from '@/utils/cn'
+import { FieldError } from '@/components/ui/form/FieldError'
+import { FOCUS_RING } from '@/components/ui/styles/interactionClasses'
+import { CHECKOUT_TEXT, LOCKED_PAYMENT_METHODS, PAYMENT_OPTIONS } from '@/constants/order/checkout'
+import { cn } from '@/utils/app/cn'
 import { CHECKOUT_LAYOUT } from './checkoutLayout'
 import type { CheckoutFormValues } from '@/schemas/checkout'
 import type { PaymentMethod } from '@/types/order'
@@ -20,24 +20,13 @@ const PAYMENT_CLASSES = {
 }
 
 function PaymentDetails({ method }: PaymentDetailsProps): JSX.Element | null {
-  if (method === 'bank-transfer') {
-    return (
-      <div className={PAYMENT_CLASSES.details}>
-        {BANK_TRANSFER_DETAILS.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-        <p className={PAYMENT_CLASSES.notice}>{CHECKOUT_TEXT.demoPayment}</p>
-      </div>
-    )
-  }
-  if (method === 'credit-card') {
-    return (
-      <div className={PAYMENT_CLASSES.details}>
-        <p className={PAYMENT_CLASSES.notice}>{CHECKOUT_TEXT.cardNotice}</p>
-      </div>
-    )
-  }
-  return null
+  if (method === undefined || !LOCKED_PAYMENT_METHODS.includes(method)) return null
+
+  return (
+    <div className={PAYMENT_CLASSES.details}>
+      <p className={PAYMENT_CLASSES.notice}>{CHECKOUT_TEXT.paymentLocked}</p>
+    </div>
+  )
 }
 
 interface PaymentFieldsProps {

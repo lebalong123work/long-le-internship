@@ -1,7 +1,7 @@
-import { STATUS_PAGE_LAYOUT } from '@/components/shared/pageLayout'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { ROUTES } from '@/constants/routes'
-import { UI_STATE_MESSAGES } from '@/constants/uiStateMessages'
+import { STATUS_PAGE_LAYOUT } from '@/components/page/pageLayout'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { ROUTES } from '@/constants/app/routes'
+import { UI_STATE_MESSAGES } from '@/constants/app/uiStateMessages'
 
 export default function NotFound(): JSX.Element {
   return (

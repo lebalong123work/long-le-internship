@@ -1,17 +1,17 @@
 import { useId, useRef, useState } from 'react'
-import { EmptyState } from '@/components/shared/EmptyState'
-import { ErrorState } from '@/components/shared/ErrorState'
-import { ProductGrid, ProductGridSkeleton } from '@/components/shared/ProductGrid'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { focusWithVisibleRing } from '@/components/ui/focusWithVisibleRing'
-import { Tabs } from '@/components/ui/Tabs'
-import { BEST_SELLER_TEXT, CATEGORY_TABS } from '@/constants/bestSeller'
-import { CATEGORIES, seeMoreSuffix } from '@/constants/categories'
-import { ROUTES } from '@/constants/routes'
-import { UI_STATE_MESSAGES } from '@/constants/uiStateMessages'
-import { useBestSellers } from '@/hooks/useProducts'
-import { BEST_SELLER_LIMIT } from '@/services/productService'
-import type { CategorySlug } from '@/constants/categories'
+import { EmptyState } from '@/components/feedback/EmptyState'
+import { ErrorState } from '@/components/feedback/ErrorState'
+import { ProductGrid, ProductGridSkeleton } from '@/components/product/ProductGrid'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { focusWithVisibleRing } from '@/components/ui/styles/focusWithVisibleRing'
+import { Tabs } from '@/components/ui/tabs/Tabs'
+import { BEST_SELLER_TEXT, CATEGORY_TABS } from '@/constants/product/bestSeller'
+import { CATEGORIES, seeMoreSuffix } from '@/constants/product/categories'
+import { ROUTES } from '@/constants/app/routes'
+import { UI_STATE_MESSAGES } from '@/constants/app/uiStateMessages'
+import { useBestSellers } from '@/hooks/product/useProducts'
+import { BEST_SELLER_LIMIT } from '@/constants/product/limits'
+import type { CategorySlug } from '@/constants/product/categories'
 import type { Product } from '@/types'
 
 const DEFAULT_CATEGORY: CategorySlug = CATEGORIES[0].slug
@@ -21,10 +21,10 @@ const SECTION_CLASSES = {
   section: 'container px-4 md:px-6 xl:px-0',
   eyebrow: 'text-center font-body text-body-lg uppercase text-primary',
   title: 'mt-4 text-center font-heading text-h2 font-bold text-dark md:text-h1',
-  tabs: 'mt-4 flex flex-col gap-10 xl:gap-[43px]',
+  tabs: 'mt-4 flex flex-col gap-10 xl:gap-4xl',
   tabList: 'flex-wrap justify-center gap-x-6 gap-y-4 md:gap-x-10',
-  seeMoreRow: 'mt-10 flex justify-center xl:mt-[50px]',
-  seeMore: 'w-[180px]',
+  seeMoreRow: 'mt-10 flex justify-center xl:mt-5xl',
+  seeMore: 'w-button',
 }
 
 interface ResultsProps {

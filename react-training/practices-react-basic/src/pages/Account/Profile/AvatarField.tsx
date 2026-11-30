@@ -1,7 +1,7 @@
 import { useId, useRef } from 'react'
-import { Button } from '@/components/ui/Button'
-import { FieldError } from '@/components/ui/FieldError'
-import { AVATAR_RULES, PROFILE_TEXT } from '@/constants/profile'
+import { Button } from '@/components/ui/button/Button'
+import { FieldError } from '@/components/ui/form/FieldError'
+import { AVATAR_RULES, PROFILE_TEXT } from '@/constants/account/profile'
 import type { ChangeEvent } from 'react'
 
 const FALLBACK_ICON = '/icons/user.svg'

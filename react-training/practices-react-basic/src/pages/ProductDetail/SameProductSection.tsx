@@ -1,11 +1,11 @@
 import { useId } from 'react'
-import { ProductGrid, ProductGridSkeleton } from '@/components/shared/ProductGrid'
-import { ButtonLink } from '@/components/ui/ButtonLink'
-import { seeMoreSuffix } from '@/constants/categories'
-import { PRODUCT_DETAIL_TEXT } from '@/constants/productDetail'
-import { useRelatedProducts } from '@/hooks/useProducts'
-import { RELATED_LIMIT } from '@/services/productService'
-import { parseCategoryParam, shopHref } from '@/utils/shopSearchParams'
+import { ProductGrid, ProductGridSkeleton } from '@/components/product/ProductGrid'
+import { ButtonLink } from '@/components/ui/button/ButtonLink'
+import { seeMoreSuffix } from '@/constants/product/categories'
+import { PRODUCT_DETAIL_TEXT } from '@/constants/product/productDetail'
+import { useRelatedProducts } from '@/hooks/product/useProducts'
+import { RELATED_LIMIT } from '@/constants/product/limits'
+import { parseCategoryParam, shopHref } from '@/utils/product/shopSearchParams'
 import type { Product } from '@/types'
 
 interface SameProductSectionProps {
@@ -13,11 +13,11 @@ interface SameProductSectionProps {
 }
 
 const SECTION_CLASSES = {
-  section: 'mt-10 xl:mt-[102px] xl:pb-[38px]',
+  section: 'mt-10 xl:mt-7xl xl:pb-3xl',
   title: 'text-center font-heading text-h2 font-bold text-dark',
   grid: 'mt-10',
   seeMoreRow: 'mt-10 flex justify-center',
-  seeMore: 'w-[180px]',
+  seeMore: 'w-button',
 }
 
 export function SameProductSection({ product }: SameProductSectionProps): JSX.Element | null {

@@ -5,7 +5,7 @@ import { cn } from '@/utils/cn'
 import type { ButtonVariant } from '@/components/ui/buttonVariants'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-const BUTTON_INTERACTION = ['disabled:opacity-50', FOCUS_RING, HOVER_OPACITY, DISABLED_CURSOR]
+const BUTTON_INTERACTION = ['disabled:opacity-disabled', FOCUS_RING, HOVER_OPACITY, DISABLED_CURSOR]
 
 interface ButtonBaseProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'> {
   isLoading?: boolean

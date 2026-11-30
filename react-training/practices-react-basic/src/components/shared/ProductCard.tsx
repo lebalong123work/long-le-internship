@@ -20,10 +20,10 @@ import type { ReactNode } from 'react'
 import type { Product } from '@/types'
 
 const BOOKMARK_ICON = '/icons/card-bookmark.svg'
-const CARD_ACTIONS = 'relative z-10 mt-auto flex flex-col gap-2 px-4 pb-6'
+const CARD_ACTIONS = 'relative z-raised mt-auto flex flex-col gap-2 px-4 pb-6'
 const NAME_PRICE_ROW = 'flex flex-col items-start md:flex-row md:justify-between md:gap-2'
 const RATING_ROW =
-  'mt-[13px] flex flex-col items-start gap-y-1 md:flex-row md:flex-wrap md:items-center md:gap-x-2.5'
+  'mt-2xs flex flex-col items-start gap-y-1 md:flex-row md:flex-wrap md:items-center md:gap-x-2.5'
 
 interface ProductCardProps {
   product: Product
@@ -114,7 +114,7 @@ export function ProductCard({ product, actions, className }: ProductCardProps): 
         className
       )}
     >
-      <div className="relative aspect-card w-full bg-[#ACACAC]">
+      <div className="relative aspect-card w-full bg-placeholder-card">
         {!imageFailed && (
           <img
             src={product.thumbnail}
@@ -126,7 +126,7 @@ export function ProductCard({ product, actions, className }: ProductCardProps): 
             className="size-full object-cover"
           />
         )}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-14 items-center justify-end gap-4 bg-black/50 pr-4 backdrop-blur-[2px] can-hover:opacity-0 can-hover:group-focus-within:opacity-100 can-hover:group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-raised flex h-14 items-center justify-end gap-4 bg-overlay pr-4 backdrop-blur-xs can-hover:opacity-0 can-hover:group-focus-within:opacity-100 can-hover:group-hover:opacity-100">
           <span aria-hidden="true" className="size-8">
             <img src={BOOKMARK_ICON} alt="" className="size-8" />
           </span>

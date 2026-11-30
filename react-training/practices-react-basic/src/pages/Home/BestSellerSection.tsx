@@ -21,10 +21,10 @@ const SECTION_CLASSES = {
   section: 'container px-4 md:px-6 xl:px-0',
   eyebrow: 'text-center font-body text-body-lg uppercase text-primary',
   title: 'mt-4 text-center font-heading text-h2 font-bold text-dark md:text-h1',
-  tabs: 'mt-4 flex flex-col gap-10 xl:gap-[43px]',
+  tabs: 'mt-4 flex flex-col gap-10 xl:gap-4xl',
   tabList: 'flex-wrap justify-center gap-x-6 gap-y-4 md:gap-x-10',
-  seeMoreRow: 'mt-10 flex justify-center xl:mt-[50px]',
-  seeMore: 'w-[180px]',
+  seeMoreRow: 'mt-10 flex justify-center xl:mt-5xl',
+  seeMore: 'w-button',
 }
 
 interface ResultsProps {

@@ -11,7 +11,7 @@ interface ProductThumbnailProps {
   product: Product | null
 }
 
-const THUMBNAIL_CLASSES = 'size-20 shrink-0 bg-[#C4C4C4] object-cover'
+const THUMBNAIL_CLASSES = 'size-20 shrink-0 bg-placeholder object-cover'
 
 export function ImageThumbnail({ src, className }: ImageThumbnailProps): JSX.Element {
   const usableSrc = usableImageSrc(src)

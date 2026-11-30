@@ -52,7 +52,7 @@ export default function OrderHistory(): JSX.Element {
         <>
           <ul
             aria-busy={isPlaceholderData || undefined}
-            className={cn('flex flex-col gap-6', isPlaceholderData && 'opacity-50')}
+            className={cn('flex flex-col gap-6', isPlaceholderData && 'opacity-loading')}
           >
             {data.data.map((order) => (
               <li key={order.id}>

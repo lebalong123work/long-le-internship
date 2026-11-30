@@ -13,11 +13,11 @@ interface SameProductSectionProps {
 }
 
 const SECTION_CLASSES = {
-  section: 'mt-10 xl:mt-[102px] xl:pb-[38px]',
+  section: 'mt-10 xl:mt-7xl xl:pb-3xl',
   title: 'text-center font-heading text-h2 font-bold text-dark',
   grid: 'mt-10',
   seeMoreRow: 'mt-10 flex justify-center',
-  seeMore: 'w-[180px]',
+  seeMore: 'w-button',
 }
 
 export function SameProductSection({ product }: SameProductSectionProps): JSX.Element | null {

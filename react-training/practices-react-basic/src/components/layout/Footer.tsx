@@ -20,7 +20,7 @@ const FOOTER_TEXT_STYLE = 'mt-6 font-body text-sm leading-normal text-light'
 
 const FOOTER_HEADING = 'font-body text-lg font-bold leading-normal text-white'
 
-const FOOTER_LIST = cn(FOOTER_TEXT_STYLE, 'flex flex-col gap-[11px]')
+const FOOTER_LIST = cn(FOOTER_TEXT_STYLE, 'flex flex-col gap-3xs')
 
 const SOCIAL_ICON_SIZE = 32
 
@@ -130,16 +130,16 @@ function ContactColumn(): JSX.Element {
 
 export function Footer(): JSX.Element {
   return (
-    <footer className="bg-footer pb-[env(safe-area-inset-bottom)]">
+    <footer className="bg-footer pb-safe-bottom">
       <div className={SAFE_AREA_X}>
-        <div className="container flex flex-col gap-6 px-4 py-10 md:gap-10 md:px-6 xl:min-h-[389px] xl:flex-row xl:gap-0 xl:px-0 xl:pt-20">
-          <div className="md:max-w-[424px] xl:w-[424px] xl:shrink-0">
+        <div className="container flex flex-col gap-6 px-4 py-10 md:gap-10 md:px-6 xl:min-h-footer xl:flex-row xl:gap-0 xl:px-0 xl:pt-20">
+          <div className="md:max-w-footer-brand xl:w-footer-brand xl:shrink-0">
             <SiteLogo tone="light" />
             <p className="mt-6 font-body text-sm leading-6 text-light">{FOOTER_TEXT.description}</p>
           </div>
           <nav
             aria-label={FOOTER_TEXT.navLabel}
-            className="grid grid-cols-2 gap-6 md:flex md:gap-10 xl:ml-[127px] xl:grid xl:grid-cols-[158px_127px_183px_auto] xl:gap-0"
+            className="grid grid-cols-2 gap-6 md:flex md:gap-10 xl:ml-8xl xl:grid xl:grid-cols-footer xl:gap-0"
           >
             {FOOTER_LINK_GROUPS.map((group) => (
               <FooterLinkColumn key={group.id} group={group} />

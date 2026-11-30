@@ -19,11 +19,11 @@ const DIALOG_CLASSES = [
   FULLSCREEN_DIALOG_CLASSES,
   'p-0',
   SAFE_AREA_X,
-  'overflow-y-auto overscroll-contain backdrop:bg-black/50',
+  'overflow-y-auto overscroll-contain backdrop:bg-overlay',
 ]
 
 const PANEL_CLASSES =
-  'max-h-[calc(100dvh_-_var(--header-height)_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain bg-white px-4 py-4 shadow-header md:px-6'
+  'max-h-menu-panel overflow-y-auto overscroll-contain bg-white px-4 py-4 shadow-header md:px-6'
 
 interface MenuPanelProps {
   dialogId: string
@@ -56,7 +56,7 @@ export function MenuPanel({
       <DialogController dialogId={dialogId} isOpen={isOpen} isOpenRef={isOpenRef} />
       {isOpen && (
         <>
-          <div className="bg-white pt-[env(safe-area-inset-top)]">
+          <div className="bg-white pt-safe-top">
             <HeaderBar
               searchControl={searchControl}
               menuControl={<CloseButton label={HEADER_TEXT.closeMenu} onClick={onClose} />}

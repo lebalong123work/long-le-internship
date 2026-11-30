@@ -4,8 +4,8 @@ import { cn } from '@/utils/cn'
 
 export const SIDEBAR_LAYOUT = {
   columns: 'flex flex-col gap-10 xl:flex-row xl:items-start',
-  main: 'flex min-w-0 flex-col xl:w-[782px] xl:shrink-0',
-  aside: 'xl:w-[378px] xl:shrink-0',
+  main: 'flex min-w-0 flex-col xl:w-main xl:shrink-0',
+  aside: 'xl:w-aside xl:shrink-0',
 }
 
 export const PAGE_CONTAINER = 'container px-4 py-10 md:px-6 xl:px-0'

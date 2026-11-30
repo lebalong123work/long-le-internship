@@ -172,7 +172,7 @@ export function UserMenu({ className }: UserMenuProps): JSX.Element {
       <div
         id={menuId}
         hidden={!isOpen}
-        className="absolute right-0 top-full z-10 mt-2 whitespace-nowrap rounded-10 bg-white py-2 shadow-header"
+        className="absolute right-0 top-full z-raised mt-2 whitespace-nowrap rounded-10 bg-white py-2 shadow-header"
       >
         {user === null ? (
           <GuestNavItems itemClassName={MENU_ITEM} />

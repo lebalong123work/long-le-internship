@@ -1,4 +1,3 @@
-// Category tabs from Figma (Home frame 1:118). Same values as server/db.seed.json.
 export const CATEGORIES = [
   { name: 'T-Shirt', slug: 't-shirt' },
   { name: 'Jacket', slug: 'jacket' },

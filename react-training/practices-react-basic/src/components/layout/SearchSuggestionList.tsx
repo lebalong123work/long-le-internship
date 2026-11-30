@@ -41,7 +41,7 @@ function SuggestionRow({ suggestion }: SuggestionRowProps): JSX.Element {
     return (
       <>
         <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center">
-          <img src={SEARCH_ICON_SRC} alt="" className="size-[18px]" />
+          <img src={SEARCH_ICON_SRC} alt="" className="size-icon-sm" />
         </span>
         <span className={ROW_NAME}>{suggestion.category.name}</span>
         <span className="shrink-0 font-heading text-sm leading-normal text-medium-dark">

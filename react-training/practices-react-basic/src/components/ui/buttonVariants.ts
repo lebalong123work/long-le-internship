@@ -7,8 +7,8 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-brand px-[34px] py-2.5 text-white shadow-button',
-        light: 'bg-white px-[34px] py-2.5 text-primary shadow-button-light',
+        primary: 'bg-brand px-xl py-2.5 text-white shadow-button',
+        light: 'bg-white px-xl py-2.5 text-primary shadow-button-light',
         'icon-gradient': 'size-12 bg-brand text-white shadow-button',
       },
     },

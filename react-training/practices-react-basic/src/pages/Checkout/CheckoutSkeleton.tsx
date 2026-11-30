@@ -12,7 +12,7 @@ export function CheckoutSkeleton(): JSX.Element {
           <Skeleton key={field} className="h-20" />
         ))}
       </div>
-      <Skeleton className={cn('h-[245px]', SIDEBAR_LAYOUT.aside)} />
+      <Skeleton className={cn('h-cart-row', SIDEBAR_LAYOUT.aside)} />
     </div>
   )
 }

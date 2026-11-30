@@ -56,7 +56,7 @@ export function MainNav({ orientation, firstLinkRef, className }: MainNavProps):
                     <img
                       src={ACTIVE_DOT_ICON}
                       alt=""
-                      className="absolute left-1/2 top-full mt-[5px] size-1 -translate-x-1/2"
+                      className="absolute left-1/2 top-full mt-5xs size-1 -translate-x-1/2"
                     />
                   )}
                 </>

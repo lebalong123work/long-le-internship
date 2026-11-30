@@ -52,7 +52,7 @@ export default function ProductDetail(): JSX.Element {
   }
 
   return (
-    <div className="container px-4 pb-10 pt-[31px] md:px-6 xl:px-0 xl:pb-16">
+    <div className="container px-4 pb-10 pt-lg md:px-6 xl:px-0 xl:pb-16">
       <p role="status" className="sr-only">
         {showSkeleton ? PRODUCT_DETAIL_TEXT.loading : ''}
       </p>

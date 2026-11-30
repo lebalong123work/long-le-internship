@@ -37,9 +37,9 @@ interface VariantClasses {
 
 const VARIANT_CLASSES: Record<SearchComboboxVariant, VariantClasses> = {
   dropdown: {
-    root: 'relative w-[250px]',
+    root: 'relative w-search',
     inputRow: '',
-    panel: 'absolute right-0 top-full z-10 mt-2 w-full rounded-10 bg-white py-2 shadow-header',
+    panel: 'absolute right-0 top-full z-raised mt-2 w-full rounded-10 bg-white py-2 shadow-header',
     row: 'px-4',
     dismissOnFocusLeave: true,
   },
@@ -190,7 +190,7 @@ export function SearchCombobox({
             onKeyDown={handleKeyDown}
             placeholder={HEADER_TEXT.searchPlaceholder}
             className={cn(
-              'h-12 w-full rounded-10 border-[1.5px] border-medium bg-white pl-4 pr-10',
+              'h-12 w-full rounded-10 border-strong border-medium bg-white pl-4 pr-10',
               'font-heading text-lg font-normal leading-normal text-dark placeholder:text-medium-dark',
               FOCUS_RING
             )}
@@ -199,12 +199,12 @@ export function SearchCombobox({
             type="submit"
             aria-label={HEADER_TEXT.searchSubmit}
             className={cn(
-              'absolute right-4 top-[15px] inline-flex size-[18px] items-center justify-center',
+              'absolute right-4 top-xs inline-flex size-icon-sm items-center justify-center',
               FOCUS_RING,
               HOVER_OPACITY
             )}
           >
-            <img src={SEARCH_ICON_SRC} alt="" className="size-[18px]" />
+            <img src={SEARCH_ICON_SRC} alt="" className="size-icon-sm" />
           </button>
         </form>
         {endSlot}

@@ -87,7 +87,7 @@ export function Header(): JSX.Element {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-white pt-[env(safe-area-inset-top)] shadow-header">
+    <header className="sticky top-0 z-header bg-white pt-safe-top shadow-header">
       <HeaderBar
         searchControl={<SearchButton {...searchButtonProps} buttonRef={searchButtonRef} />}
         menuControl={

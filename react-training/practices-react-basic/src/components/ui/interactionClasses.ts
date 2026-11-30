@@ -3,14 +3,14 @@ import { cn } from '@/utils/cn'
 export const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
 
-export const HOVER_OPACITY = 'can-hover:enabled:hover:opacity-90'
+export const HOVER_OPACITY = 'can-hover:enabled:hover:opacity-hover'
 
-export const LINK_HOVER_OPACITY = 'can-hover:hover:opacity-90'
+export const LINK_HOVER_OPACITY = 'can-hover:hover:opacity-hover'
 
 export const DISABLED_CURSOR = 'disabled:cursor-not-allowed'
 
 export const ARIA_DISABLED =
-  'aria-disabled:cursor-not-allowed aria-disabled:opacity-50 can-hover:aria-disabled:hover:opacity-50'
+  'aria-disabled:cursor-not-allowed aria-disabled:opacity-disabled can-hover:aria-disabled:hover:opacity-disabled'
 
 export const TEXT_LINK = cn('w-fit font-bold underline', FOCUS_RING, LINK_HOVER_OPACITY)
 

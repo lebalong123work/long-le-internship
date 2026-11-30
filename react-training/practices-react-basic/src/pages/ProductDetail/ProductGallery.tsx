@@ -23,7 +23,7 @@ interface MainPhotoProps {
 const EAGER_THUMB_COUNT = 3
 
 const GALLERY_CLASSES = {
-  main: 'relative aspect-[588/400] w-full bg-[#C4C4C4]',
+  main: 'relative aspect-gallery w-full bg-placeholder',
   mainImage:
     'size-full object-cover transition-opacity duration-300 ease-out motion-reduce:transition-none',
   stripFrame: 'relative mt-5',
@@ -31,7 +31,7 @@ const GALLERY_CLASSES = {
     'relative -m-1 flex gap-6 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
   arrowPrevious: 'left-1',
   arrowNext: 'right-1',
-  thumb: 'aspect-square w-[calc((100%-48px)/3)] shrink-0 bg-[#C4C4C4]',
+  thumb: 'aspect-square w-gallery-thumb shrink-0 bg-placeholder',
   thumbCurrent: 'outline outline-1 -outline-offset-1 outline-black',
   thumbImage: 'block size-full object-cover',
 }

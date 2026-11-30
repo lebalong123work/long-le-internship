@@ -28,7 +28,7 @@ interface TabsProps<T extends string> {
 }
 
 const TAB_CLASSES = {
-  base: [TAB_LOOK.base, 'disabled:opacity-50', DISABLED_CURSOR],
+  base: [TAB_LOOK.base, 'disabled:opacity-disabled', DISABLED_CURSOR],
   active: TAB_LOOK.active,
   idle: [TAB_LOOK.idle, 'can-hover:enabled:hover:text-primary'],
 } as const

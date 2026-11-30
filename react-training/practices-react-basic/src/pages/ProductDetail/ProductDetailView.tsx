@@ -117,9 +117,9 @@ export function ProductDetailView({
               <span className="sr-only">{RATING_TEXT.reviews(product.reviewCount)}</span>
             </p>
           </div>
-          <div className="mt-6 grid gap-y-6 lg:grid-cols-[1fr_auto]">
+          <div className="mt-6 grid gap-y-6 lg:grid-cols-pdp">
             <Stock stock={product.stock} />
-            <p className="font-heading text-h2 font-bold text-dark lg:col-start-2 lg:row-start-3 lg:mt-[43px] lg:text-right">
+            <p className="font-heading text-h2 font-bold text-dark lg:col-start-2 lg:row-start-3 lg:mt-4xl lg:text-right">
               {formatCurrency(product.price, 'long')}
             </p>
             <div className="lg:col-start-1 lg:row-start-1">
@@ -140,7 +140,7 @@ export function ProductDetailView({
             <div className="lg:col-start-1 lg:row-start-2">
               <SizePicker sizes={product.sizes} value={size} onChange={setChosenSize} />
             </div>
-            <div className="flex flex-col gap-[18px] lg:col-start-1 lg:row-start-3">
+            <div className="flex flex-col gap-sm lg:col-start-1 lg:row-start-3">
               <p className={LABEL_CLASS}>{PRODUCT_DETAIL_TEXT.quantity}</p>
               <QuantityStepper
                 value={quantity}

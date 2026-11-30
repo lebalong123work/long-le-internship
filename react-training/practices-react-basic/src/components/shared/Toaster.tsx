@@ -20,8 +20,8 @@ const hostKeys = new WeakMap<HTMLElement, number>()
 let lastHostKey = 0
 
 const STACK_CLASSES = [
-  'pointer-events-none fixed inset-x-4 top-[calc(var(--header-height)_+_16px_+_env(safe-area-inset-top))] z-50 flex flex-col gap-2',
-  'md:left-auto md:right-6 md:w-[360px]',
+  'pointer-events-none fixed inset-x-4 top-toast-top z-toast flex flex-col gap-2',
+  'md:left-auto md:right-6 md:w-toast',
 ]
 
 const TOAST_CLASSES =

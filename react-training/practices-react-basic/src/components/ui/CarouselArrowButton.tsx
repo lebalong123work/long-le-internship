@@ -20,8 +20,8 @@ const ARROW_ICONS: Record<ArrowDirection, string> = {
 
 const ARROW_CLASSES = {
   button:
-    'absolute top-1/2 z-10 flex size-6 -translate-y-1/2 items-center justify-center bg-primary',
-  chevron: 'size-[18px]',
+    'absolute top-1/2 z-raised flex size-6 -translate-y-1/2 items-center justify-center bg-primary',
+  chevron: 'size-icon-sm',
 }
 
 export function CarouselArrowButton({

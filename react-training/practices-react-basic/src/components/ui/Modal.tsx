@@ -26,13 +26,13 @@ const FOCUSABLE_SELECTOR = [
 const DIALOG_CLASSES = [
   FULLSCREEN_DIALOG_CLASSES,
   'items-center justify-center overflow-y-auto overscroll-contain open:flex',
-  'pt-[calc(16px_+_env(safe-area-inset-top))] pr-[calc(16px_+_env(safe-area-inset-right))]',
-  'pb-[calc(16px_+_env(safe-area-inset-bottom))] pl-[calc(16px_+_env(safe-area-inset-left))]',
-  'backdrop:bg-black/50',
+  'pt-screen-edge-top pr-screen-edge-right',
+  'pb-screen-edge-bottom pl-screen-edge-left',
+  'backdrop:bg-overlay',
 ]
 
 const PANEL_CLASSES =
-  'flex max-h-[calc(100dvh_-_32px_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] w-full flex-col gap-4 bg-white p-6 shadow-header md:max-w-[480px]'
+  'flex max-h-modal w-full flex-col gap-4 bg-white p-6 shadow-header md:max-w-modal'
 
 interface ModalProps {
   isOpen: boolean

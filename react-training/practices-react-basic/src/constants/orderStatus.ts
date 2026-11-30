@@ -18,11 +18,11 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
 }
 
 export const ORDER_STATUS_BADGE_CLASSES: Record<OrderStatus, string> = {
-  [ORDER_STATUS.PENDING]: 'bg-[#FEF3C7] text-[#92400E]',
-  [ORDER_STATUS.PROCESSING]: 'bg-[#DBEAFE] text-[#1E40AF]',
-  [ORDER_STATUS.SHIPPED]: 'bg-[#FFEDD5] text-[#9A3412]',
-  [ORDER_STATUS.DELIVERED]: 'bg-[#DCFCE7] text-[#166534]',
-  [ORDER_STATUS.CANCELLED]: 'bg-[#FEE2E2] text-[#991B1B]',
+  [ORDER_STATUS.PENDING]: 'bg-status-pending-bg text-status-pending-text',
+  [ORDER_STATUS.PROCESSING]: 'bg-status-processing-bg text-status-processing-text',
+  [ORDER_STATUS.SHIPPED]: 'bg-status-shipped-bg text-status-shipped-text',
+  [ORDER_STATUS.DELIVERED]: 'bg-status-delivered-bg text-status-delivered-text',
+  [ORDER_STATUS.CANCELLED]: 'bg-status-cancelled-bg text-status-cancelled-text',
 }
 
 export const ORDER_STATUS_NEUTRAL_BADGE_CLASS = 'bg-light-medium text-dark'

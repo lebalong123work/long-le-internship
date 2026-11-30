@@ -15,7 +15,7 @@ interface BreadcrumbProps {
 }
 
 const breadcrumbVariants = cva(
-  'flex flex-nowrap items-center gap-3 py-[9px] font-body text-sm leading-normal md:gap-6',
+  'flex flex-nowrap items-center gap-3 py-4xs font-body text-sm leading-normal md:gap-6',
   {
     variants: {
       variant: {

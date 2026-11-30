@@ -14,7 +14,7 @@ const DIALOG_CLASSES = [
   FULLSCREEN_DIALOG_CLASSES,
   'bg-white p-0',
   SAFE_AREA_X,
-  'pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]',
+  'pt-safe-top pb-safe-bottom',
   'overflow-y-auto overscroll-contain',
 ]
 

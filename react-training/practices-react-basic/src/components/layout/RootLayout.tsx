@@ -13,8 +13,8 @@ import { cn } from '@/utils/cn'
 import type { MouseEvent } from 'react'
 
 const SKIP_LINK_CLASSES = [
-  'sr-only focus:not-sr-only focus:fixed focus:z-50',
-  'focus:left-[calc(16px_+_env(safe-area-inset-left))] focus:top-[calc(16px_+_env(safe-area-inset-top))]',
+  'sr-only focus:not-sr-only focus:fixed focus:z-toast',
+  'focus:left-screen-edge-left focus:top-screen-edge-top',
   'focus:rounded-10 focus:bg-white focus:px-4 focus:py-3 focus:shadow-header',
   'font-body text-base font-bold text-dark',
 ]

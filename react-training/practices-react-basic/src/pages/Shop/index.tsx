@@ -55,7 +55,7 @@ export default function Shop(): JSX.Element {
           <div aria-busy={isPlaceholderData || undefined}>
             <ProductGrid
               products={data.data}
-              className={cn('justify-start', isPlaceholderData && 'opacity-50')}
+              className={cn('justify-start', isPlaceholderData && 'opacity-loading')}
             />
           </div>
           <div className="mt-10">

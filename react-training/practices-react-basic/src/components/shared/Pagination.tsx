@@ -37,7 +37,7 @@ const PAGE_LABELS: Record<PageDirection, string> = {
 
 const PAGE_LINK = cn(
   buttonVariants({ variant: 'light' }),
-  'relative w-12 shrink-0 px-0 sm:w-auto sm:px-[34px]'
+  'relative w-12 shrink-0 px-0 sm:w-auto sm:px-xl'
 )
 
 const CHEVRON_MASKS: Record<PageDirection, string> = {
@@ -46,7 +46,7 @@ const CHEVRON_MASKS: Record<PageDirection, string> = {
 }
 
 const PAGE_ICON =
-  'size-[18px] bg-dark [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] sm:hidden'
+  'size-icon-sm bg-dark [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] sm:hidden'
 
 const PAGE_LABEL = cn(GRADIENT_TEXT, 'sr-only sm:not-sr-only')
 
@@ -56,7 +56,7 @@ const TOOLTIP_SIDES: Record<PageDirection, string> = {
 }
 
 const PAGE_TOOLTIP =
-  'absolute bottom-full z-10 mb-2 whitespace-nowrap bg-dark px-2 py-1 font-body text-sm font-normal leading-normal text-white sm:hidden'
+  'absolute bottom-full z-raised mb-2 whitespace-nowrap bg-dark px-2 py-1 font-body text-sm font-normal leading-normal text-white sm:hidden'
 
 function usePageTooltip(): PageTooltipState {
   const [isHovered, setIsHovered] = useState(false)
@@ -109,7 +109,7 @@ function PageLink({ direction, to }: PageLinkProps): JSX.Element {
     return (
       <span
         aria-disabled="true"
-        className={cn(PAGE_LINK, 'cursor-not-allowed opacity-50')}
+        className={cn(PAGE_LINK, 'cursor-not-allowed opacity-disabled')}
         {...tooltip.handlers}
       >
         {content}

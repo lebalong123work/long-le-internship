@@ -22,7 +22,7 @@ export function RatingStars({ rating, className }: RatingStarsProps): JSX.Elemen
       className={cn('flex', className)}
     >
       {stars.map((star) => (
-        <span key={star} className="flex size-[18px] items-center justify-center">
+        <span key={star} className="flex size-icon-sm items-center justify-center">
           <img src={STAR_ICON} alt="" width={16} height={15} />
         </span>
       ))}

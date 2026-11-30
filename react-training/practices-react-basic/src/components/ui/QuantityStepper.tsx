@@ -45,7 +45,7 @@ export function QuantityStepper({
       role="group"
       aria-label={`Quantity of ${productName}`}
       className={cn(
-        'inline-flex h-12 w-[142px] items-center bg-white',
+        'inline-flex h-12 w-stepper items-center bg-white',
         bordered && 'border border-medium'
       )}
     >
@@ -70,7 +70,7 @@ export function QuantityStepper({
         aria-label="Increase quantity"
         disabled={isPlusDisabled}
         onClick={() => onChange(value + 1)}
-        className={cn(STEP_BUTTON_CLASS, 'disabled:opacity-50')}
+        className={cn(STEP_BUTTON_CLASS, 'disabled:opacity-disabled')}
       >
         <img src={PLUS_ICON} alt="" className="size-6" />
       </button>

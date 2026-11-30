@@ -17,9 +17,9 @@ interface ProductGridSkeletonProps {
 }
 
 const GRID_CLASSES =
-  'grid grid-cols-[repeat(2,minmax(0,theme(maxWidth.card)))] justify-center gap-4 md:grid-cols-[repeat(3,minmax(0,theme(maxWidth.card)))] md:gap-6 xl:grid-cols-[repeat(4,minmax(0,theme(maxWidth.card)))] xl:gap-10'
+  'grid grid-cols-products-2 justify-center gap-4 md:grid-cols-products-3 md:gap-6 xl:grid-cols-products-4 xl:gap-10'
 
-const SKELETON_BAR = 'h-[21px]'
+const SKELETON_BAR = 'h-skeleton-line'
 
 function skeletonCount(count: number): number {
   return Number.isFinite(count) && count >= 1 ? Math.floor(count) : 0
@@ -32,7 +32,7 @@ function SkeletonCard(): JSX.Element {
       <div className={CARD_INFO_PADDING}>
         <Skeleton className={cn(SKELETON_BAR, 'w-2/3')} />
         <Skeleton className={cn(SKELETON_BAR, 'mt-1 w-1/3')} />
-        <Skeleton className="mt-[13px] h-[18px] w-[106px]" />
+        <Skeleton className="mt-2xs h-rating-stars w-rating-card" />
       </div>
     </div>
   )

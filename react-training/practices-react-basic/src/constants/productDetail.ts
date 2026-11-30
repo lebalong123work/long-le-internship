@@ -4,10 +4,10 @@ function photoPosition(position: number, total: number): string {
 
 export const DEFAULT_SIZE = 'S'
 
-export const SWATCH_COLORS: Readonly<Record<string, string>> = {
-  Black: '#19181D',
-  Blue: '#5463FF',
-  Green: '#7DAC5F',
+export const SWATCH_COLOR_CLASSES: Readonly<Record<string, string>> = {
+  Black: 'bg-swatch-black',
+  Blue: 'bg-swatch-blue',
+  Green: 'bg-swatch-green',
 }
 
 export const PRODUCT_DETAIL_TEXT = {

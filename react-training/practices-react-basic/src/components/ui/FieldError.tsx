@@ -9,7 +9,7 @@ interface FieldErrorProps {
 
 export function FieldError({ id, message, announce = false }: FieldErrorProps): JSX.Element {
   return (
-    <p id={id} role={announce ? 'alert' : undefined} className={cn(FORM_ERROR_TEXT, 'min-h-[1lh]')}>
+    <p id={id} role={announce ? 'alert' : undefined} className={cn(FORM_ERROR_TEXT, 'min-h-one-line')}>
       {message ?? ''}
     </p>
   )

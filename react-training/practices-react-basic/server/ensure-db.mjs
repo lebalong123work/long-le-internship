@@ -1,7 +1,3 @@
-// Creates server/db.json (json-server working copy) from server/db.seed.json.
-// Usage: node server/ensure-db.mjs                      → only if db.json is missing
-//        node server/ensure-db.mjs --reset              → always overwrite db.json
-//        node server/ensure-db.mjs --db <file> --reset  → same, for another copy (E2E)
 import { copyFileSync, existsSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'

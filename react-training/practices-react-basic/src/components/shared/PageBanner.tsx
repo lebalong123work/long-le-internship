@@ -16,7 +16,7 @@ export function PageBanner({ title, breadcrumb, headingRef }: PageBannerProps): 
 
   return (
     <div className="rounded-5 bg-brand">
-      <div className="container px-4 py-10 md:px-6 xl:h-[348px] xl:px-0 xl:pb-0 xl:pt-[31px]">
+      <div className="container px-4 py-10 md:px-6 xl:h-banner xl:px-0 xl:pb-0 xl:pt-lg">
         <Breadcrumb items={breadcrumb} variant="light" />
         <h1
           ref={headingRef}

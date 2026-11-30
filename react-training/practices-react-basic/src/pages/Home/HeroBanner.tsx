@@ -9,13 +9,13 @@ import { HeroCarousel } from './HeroCarousel'
 const BANNER_CLASSES = {
   section: 'rounded-5 bg-brand',
   layout:
-    'container flex flex-col gap-10 px-4 py-10 md:px-6 xl:h-[700px] xl:flex-row xl:items-start xl:justify-between xl:gap-0 xl:px-0 xl:py-0',
-  text: 'flex flex-col items-start xl:w-[508px] xl:pt-[174px]',
+    'container flex flex-col gap-10 px-4 py-10 md:px-6 xl:h-hero xl:flex-row xl:items-start xl:justify-between xl:gap-0 xl:px-0 xl:py-0',
+  text: 'flex flex-col items-start xl:w-hero-text xl:pt-9xl',
   title:
-    'text-balance font-heading text-h2 font-bold text-white md:text-display xl:max-w-[426px] xl:text-wrap',
+    'text-balance font-heading text-h2 font-bold text-white md:text-display xl:max-w-hero-title xl:text-wrap',
   description: 'mt-6 font-body text-body-lg text-light-medium',
-  shopNow: 'mt-10 w-[180px]',
-  photo: 'w-full xl:mr-[92px] xl:mt-20 xl:w-[400px] xl:shrink-0',
+  shopNow: 'mt-10 w-button',
+  photo: 'w-full xl:mr-6xl xl:mt-20 xl:w-hero-photo xl:shrink-0',
 }
 
 export function HeroBanner(): JSX.Element {
